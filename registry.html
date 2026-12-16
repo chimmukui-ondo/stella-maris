@@ -279,7 +279,7 @@ async function draw(nick,race,cls){
   const ord=gm.st.map((p,j)=>[j,p[2]]).filter(([j])=>gm.keep[j]).sort((a,b)=>b[1]-a[1]);ord.forEach(([j],n)=>{const [x,y]=gm.st[j];g.fillStyle=n===0?'#f5c451':gc;g.beginPath();g.arc(ox+x*s,oy+y*s,n===0?22:13,0,7);g.fill()});g.restore()}
  // 문장
  const colW=(W-2*P)*.31,ex=P+colW/2;gr=g.createRadialGradient(ex,cy,0,ex,cy,colW*.46);gr.addColorStop(0,`rgba(${rc},.22)`);gr.addColorStop(.68,`rgba(${rc},0)`);g.fillStyle=gr;g.beginPath();g.arc(ex,cy,colW*.5,0,7);g.fill();
- const svg=EMB[cls];if(svg){const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const im=await loadImg(u);if(im){const es=colW*.86;g.save();g.shadowColor='rgba(27,42,74,.18)';g.shadowBlur=30;g.shadowOffsetY=20;g.drawImage(im,ex-es/2,cy-es/2*1.03,es,es*1.03);g.restore()}URL.revokeObjectURL(u)}
+ const svg=EMB[cls];if(svg){const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const im=await loadImg(u);if(im){const es=colW*.86;g.drawImage(im,ex-es/2,cy-es/2*1.03,es,es*1.03)}URL.revokeObjectURL(u)}
  g.font='26px Galmuri9';const tw=g.measureText(c[1]).width+40;g.fillStyle=gc;rr(P+colW*.06,cy+colW*.36,tw,40,20);g.fill();T(c[1],P+colW*.06+tw/2,cy+colW*.36+29,'26px Galmuri9','#ffffff','center');
  // 정보
  const fx=P+colW+42,fw=W-P-fx,c2=fx+(fw+42)/2;
