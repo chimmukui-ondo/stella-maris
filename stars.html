@@ -370,6 +370,10 @@ document.getElementById('lbOn').onclick=()=>setL(true);
 const setFg=f=>{svg.classList.toggle('nofig',!f);document.getElementById('fgOn').setAttribute('aria-pressed',f);document.getElementById('fgOff').setAttribute('aria-pressed',!f)};document.getElementById('fgOn').onclick=()=>setFg(true);document.getElementById('fgOff').onclick=()=>setFg(false);document.getElementById('lbOff').onclick=()=>setL(false);
 const ro=new ResizeObserver(()=>apply());ro.observe(obs);
 render();apply();
+// 사이트 「오늘의 별」에서 열릴 때: 그 별자리를 조준
+const aimJob=job=>{const it=IT.find(x=>x.job===job);if(it)pick(it.id,true)};
+{const h=decodeURIComponent(location.hash||'');if(h.startsWith('#aim='))setTimeout(()=>aimJob(h.slice(5)),450)}
+addEventListener('message',e=>{if(e.source!==parent)return;const d=e.data||{};if(d.smAim)aimJob(d.smAim)});
 
 // 사이트 팝업 안에서: 닫기 · 다른 페이지로 이동
 {const inF=parent!==window;const close=()=>{if(inF)parent.postMessage({smClose:1},'*');else location.href='index.html#world'};
