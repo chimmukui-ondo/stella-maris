@@ -337,9 +337,17 @@ const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),1
 function mrz(nick,race,cls){const no=('SM1027'+String(hash(nick+cls)%1000).padStart(3,'0'));const l1=pad('C<KRC'+(rom(nick)||'CHOOSER')+'<<'+rom(race)+'<'+rom(cls),44);
  const iss='271215',exp='371215',opt=pad('CELESTA',14);const l2=pad(no+cd(no)+'KRC'+iss+cd(iss)+'<'+exp+cd(exp)+opt+cd(opt)+cd(no+cd(no)+iss+cd(iss)+exp+cd(exp)+opt+cd(opt)),44);return [l1,l2,no]}
 const LHP=['....GG....','...GYYG...','...NNNN...','....WW....','...RWWR...','...WRRW...','...RWWR...','..NNNNNN..','.BBBBBBBB.','BBLBBBBLBB'],LHC={G:'#f5c451',Y:'#fff3b0',N:'#1b2a4a',W:'#ffffff',R:'#ff6f7d',B:'#3d7bff',L:'#8fc1ff'};
+function sign(g,x0,y0,seed){let s=seed%2147483646+1;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ g.save();g.strokeStyle='#2a3c66';g.lineWidth=3.2;g.lineCap='round';g.lineJoin='round';g.beginPath();let x=x0,y=y0+r()*10;g.moveTo(x,y);
+ const n=4+Math.floor(r()*3);for(let i=0;i<n;i++){const w=34+r()*30,h=26+r()*26,up=r()<.6;const nx=x+w,ny=y0+(r()-.5)*14;
+  if(up){g.bezierCurveTo(x+w*.15,y-h,x+w*.95,y-h*1.1,x+w*.55,y+4);g.bezierCurveTo(x+w*.3,y+h*.35,x+w*.7,ny+6,nx,ny)}else{g.bezierCurveTo(x+w*.3,y+h*.6,x+w*.6,y-h*.7,nx,ny)}x=nx;y=ny}
+ g.bezierCurveTo(x+30,y-30,x+60,y+12,x+40,y+18);g.stroke();
+ g.lineWidth=2.4;g.beginPath();const ux=x0-4+r()*20;g.moveTo(ux,y0+34+r()*6);g.bezierCurveTo(ux+80,y0+22,x-40,y0+46,x+30,y0+28+r()*8);g.stroke();
+ if(r()<.7){g.beginPath();g.arc(x0+24+r()*60,y0-28-r()*10,2.6,0,7);g.fillStyle='#2a3c66';g.fill()}g.restore()}
 const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 async function draw(nick,race,cls){
- try{await Promise.all(['900 56px "Gothic A1"','800 44px "Gothic A1"','23px Galmuri9','28px Galmuri9','600 33px "IBM Plex Mono"','600 40px "IBM Plex Mono"','63px "Nanum Pen Script"','17px Galmuri11'].map(f=>document.fonts.load(f)))}catch(e){}
+ const di0=DD.findIndex(d=>d[1]===cls);const KT=nick+race+cls+(di0>=0?DD[di0][2]:'')+'자리선택자등록여권솔레아 ·1027LV.0123456789';
+ try{await Promise.all([['900 56px "Gothic A1"',KT],['800 44px "Gothic A1"',KT],['23px Galmuri9',KT+'이름종족클래스수호별자리발급소지자서명유형발급국여권번호'],['28px Galmuri9','CHOOSER PASSPORT · ARBITER LIGHTHOUSE'],['600 33px "IBM Plex Mono"','CKRSM0123456789'],['600 46px "IBM Plex Mono"','<ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'],['17px Galmuri11','ARBITER LIGHTHOUSE ★ 아비터 등대회 1027'],['22px Galmuri9','LV.1'],['26px Galmuri9',KT],['20px Galmuri9','기계 판독 영역']].map(([f,t])=>document.fonts.load(f,t)))}catch(e){}
  const W=1740,H=1000,P=63,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');const c=C(cls),gc=GRP[c[1]],rc=RACEC[race]||'63,127,224';
  const T=(t,x,y,f,col,al)=>{g.font=f;g.fillStyle=col;g.textAlign=al||'left';g.textBaseline='alphabetic';g.fillText(t,x,y)};
  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
@@ -371,7 +379,7 @@ async function draw(nick,race,cls){
  L('클래스','CLASS',c2,r0+140);T(cls,c2,r0+192,'800 44px "Gothic A1"',gc);g.font='800 44px "Gothic A1"';const cw=g.measureText(cls).width;g.fillStyle='#fff3d6';rr(c2+cw+14,r0+158,86,34,17);g.fill();T('LV.1',c2+cw+57,r0+183,'22px Galmuri9','#1b2a4a','center');
  L('수호 별자리','GUARDIAN',fx,r0+250);T(di>=0?DD[di][2]+'자리':'—',fx,r0+302,'800 44px "Gothic A1"','#b8861a');
  L('발급','ISSUED',c2,r0+250);T('1027 · 솔레아',c2,r0+302,'800 44px "Gothic A1"','#1b2a4a');
- L('소지자 서명','SIGNATURE',fx,r0+360);T(nick,fx,r0+425,'63px "Nanum Pen Script"','#2a3c66');g.fillStyle='#c6d6f2';g.fillRect(fx,r0+440,fw*.6,3);
+ L('소지자 서명','SIGNATURE',fx,r0+360);sign(g,fx+6,r0+410,hash(nick+race+cls));g.fillStyle='#c6d6f2';g.fillRect(fx,r0+440,fw*.6,3);
  // 도장
  g.save();g.translate(W-52-113,mz-8-113);g.rotate(-14*Math.PI/180);g.globalAlpha=.9;const R=113;g.fillStyle='rgba(255,243,214,.55)';g.beginPath();g.arc(0,0,R*.93,0,7);g.fill();g.strokeStyle='#c99a2e';g.lineWidth=6;g.beginPath();g.arc(0,0,R*.93,0,7);g.stroke();g.lineWidth=2.4;g.beginPath();g.arc(0,0,R*.82,0,7);g.stroke();g.setLineDash([4,6]);g.beginPath();g.arc(0,0,R*.52,0,7);g.stroke();g.setLineDash([]);
  g.font='17px Galmuri11';g.fillStyle='#c99a2e';g.textAlign='center';const txt='ARBITER LIGHTHOUSE ★ 아비터 등대회 ★ 1027 ★ ';const tr=R*.68;let ang=-Math.PI;const tot=[...txt].reduce((s,ch)=>s+g.measureText(ch).width+2,0),sc=(2*Math.PI*tr)/tot;[...txt].forEach(ch=>{const w=(g.measureText(ch).width+2)*sc;ang+=w/2/tr;g.save();g.rotate(ang+Math.PI/2);g.fillText(ch,0,-tr);g.restore();ang+=w/2/tr});
@@ -400,8 +408,8 @@ const cSvg=s=>{const u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}))
 const cGem=(id,c)=>cSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="360" height="360" color="${c}"><style>.l1{fill:none;stroke:${c};stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.l2{fill:none;stroke:${c};stroke-width:1.1;stroke-opacity:.75;stroke-linecap:round;stroke-linejoin:round}.dot{stroke:${c};stroke-width:3;stroke-linecap:round}.rg circle,.rg path{fill:none;stroke:${c};stroke-width:1.2}</style>${GEM[id]||''}</svg>`);
 const cEmb=cls=>EMB[cls]?cSvg(EMB[cls]):Promise.resolve(null);
 let cs=1;const crnd=()=>(cs=(cs*16807)%2147483647)/2147483647;
-function ckit(g){
- const T=(t,x,y,font,col,al='left',rot=0,ls=0)=>{g.save();g.translate(x,y);if(rot)g.rotate(rot*Math.PI/180);g.font=font;g.fillStyle=col;g.textAlign=al;g.textBaseline='top';if('letterSpacing' in g)g.letterSpacing=ls+'px';g.fillText(t,0,0);g.restore()};
+function ckit(g,rec){
+ const T=(t,x,y,font,col,al='left',rot=0,ls=0)=>{if(rec)rec.push([font,String(t)]);g.save();g.translate(x,y);if(rot)g.rotate(rot*Math.PI/180);g.font=font;g.fillStyle=col;g.textAlign=al;g.textBaseline='top';if('letterSpacing' in g)g.letterSpacing=ls+'px';g.fillText(t,0,0);g.restore()};
  const fit=(t,family,size,maxW,weight='')=>{let s=size;g.font=`${weight} ${s}px ${family}`;while(s>12&&g.measureText(t).width>maxW){s-=2;g.font=`${weight} ${s}px ${family}`}return `${weight} ${s}px ${family}`};
  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
  const lin=(x0,y0,x1,y1,st)=>{const gr=g.createLinearGradient(x0,y0,x1,y1);st.forEach(([p,c])=>gr.addColorStop(p,c));return gr};
@@ -560,9 +568,11 @@ async function cMoon(g,d,k){const {T,fit,rr,lin,grp,shadow,star}=k;const W=CERT.
   g.fillStyle=lin(0,0,380,580,[[0,'rgba(255,255,255,.22)'],[.35,'rgba(255,255,255,0)'],[.65,'rgba(255,255,255,0)'],[1,'rgba(255,255,255,.12)']]);g.fillRect(0,0,380,580);g.restore()})}
 const CERT_FN={dawn:cDawn,howl:cHowl,fox:cFox,lantern:cLantern,deep:cDeep,moon:cMoon};
 async function drawCert(d){
- try{await Promise.all(['900 40px "Noto Serif KR"','400 18px "Noto Serif KR"','700 18px "Noto Serif KR"','40px "Nanum Pen Script"','40px "Black Han Sans"','700 16px "Nanum Gothic Coding"','400 16px "Nanum Gothic Coding"','700 20px Gaegu','400 14px Gaegu','700 20px "Gowun Batang"','20px "Do Hyeon"','700 20px Cinzel','400 12px Cinzel','500 13px "IBM Plex Mono"','900 14px "Gothic A1"'].map(f=>document.fonts.load(f,'가A')))}catch(e){}
- const cv=document.createElement('canvas');cv.width=CERT.W;cv.height=CERT.H;const g=cv.getContext('2d');const k=ckit(g);
- g.save();k.rr(0,0,CERT.W,CERT.H,28);g.clip();await CERT_FN[d.guild](g,d,k);g.restore();return cv}
+ // 1) 실제로 쓰는 글자를 모으고(빈 캔버스에 한 번 그려 봄) 2) 그 글자가 든 글꼴 묶음을 모두 받은 뒤 3) 다시 그림
+ const pass=async rec=>{const cv=document.createElement('canvas');cv.width=CERT.W;cv.height=CERT.H;const g=cv.getContext('2d');const k=ckit(g,rec);g.save();k.rr(0,0,CERT.W,CERT.H,28);g.clip();await CERT_FN[d.guild](g,d,k);g.restore();return cv};
+ const rec=[];await pass(rec);const by={};rec.forEach(([f,t])=>{const key=f.replace(/\b\d+(\.\d+)?px\b/,'20px');by[key]=(by[key]||'')+t});
+ try{await Promise.all(Object.entries(by).map(([f,t])=>document.fonts.load(f,[...new Set(t)].join(''))))}catch(e){}
+ return pass(null)}
 
 const CPH=$('cCard').innerHTML;
 function certEx(){const x=CX[$('cGuild').value].extra;$('cExW').hidden=!x;if(x){$('cExL').textContent=x[0];$('cExtra').innerHTML=x[1].map(v=>`<option>${v}</option>`).join('')}}
