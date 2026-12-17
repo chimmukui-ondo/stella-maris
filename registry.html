@@ -2,7 +2,7 @@
 <title>선택자 등록소 · STELLA MARIS</title>
 <meta name="claude:search" content="스텔라 마리스 선택자 등록소. 밝은 앱 화면에서 적성 질문 열두 개에 답하면 어울리는 클래스를 추천하고, 닉네임과 종족을 넣으면 큰 클래스 문장과 등대회 도장, 기계 판독 줄이 있는 선택자 등록 여권 이미지를 발급한다. 성향 테스트, 캐릭터 카드 생성기.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;700;900&family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Do+Hyeon&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;700;900&family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Do+Hyeon&family=Cinzel:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--navy:#1b2a4a;--blue:#3d7bff;--blue2:#8fc1ff;--sky:#eaf3ff;--line:#d6e4fb;--gold:#f5c451;--gold2:#fff3d6;--mute:#5b6d92}
 *{box-sizing:border-box;min-width:0}
@@ -337,17 +337,13 @@ const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),1
 function mrz(nick,race,cls){const no=('SM1027'+String(hash(nick+cls)%1000).padStart(3,'0'));const l1=pad('C<KRC'+(rom(nick)||'CHOOSER')+'<<'+rom(race)+'<'+rom(cls),44);
  const iss='271215',exp='371215',opt=pad('CELESTA',14);const l2=pad(no+cd(no)+'KRC'+iss+cd(iss)+'<'+exp+cd(exp)+opt+cd(opt)+cd(no+cd(no)+iss+cd(iss)+exp+cd(exp)+opt+cd(opt)),44);return [l1,l2,no]}
 const LHP=['....GG....','...GYYG...','...NNNN...','....WW....','...RWWR...','...WRRW...','...RWWR...','..NNNNNN..','.BBBBBBBB.','BBLBBBBLBB'],LHC={G:'#f5c451',Y:'#fff3b0',N:'#1b2a4a',W:'#ffffff',R:'#ff6f7d',B:'#3d7bff',L:'#8fc1ff'};
-function sign(g,x0,y0,seed){let s=seed%2147483646+1;const r=()=>(s=(s*16807)%2147483647)/2147483647;
- g.save();g.strokeStyle='#2a3c66';g.lineWidth=3.2;g.lineCap='round';g.lineJoin='round';g.beginPath();let x=x0,y=y0+r()*10;g.moveTo(x,y);
- const n=4+Math.floor(r()*3);for(let i=0;i<n;i++){const w=34+r()*30,h=26+r()*26,up=r()<.6;const nx=x+w,ny=y0+(r()-.5)*14;
-  if(up){g.bezierCurveTo(x+w*.15,y-h,x+w*.95,y-h*1.1,x+w*.55,y+4);g.bezierCurveTo(x+w*.3,y+h*.35,x+w*.7,ny+6,nx,ny)}else{g.bezierCurveTo(x+w*.3,y+h*.6,x+w*.6,y-h*.7,nx,ny)}x=nx;y=ny}
- g.bezierCurveTo(x+30,y-30,x+60,y+12,x+40,y+18);g.stroke();
- g.lineWidth=2.4;g.beginPath();const ux=x0-4+r()*20;g.moveTo(ux,y0+34+r()*6);g.bezierCurveTo(ux+80,y0+22,x-40,y0+46,x+30,y0+28+r()*8);g.stroke();
- if(r()<.7){g.beginPath();g.arc(x0+24+r()*60,y0-28-r()*10,2.6,0,7);g.fillStyle='#2a3c66';g.fill()}g.restore()}
+const SIGA=['Ael','Bren','Cael','Dorr','Elis','Fenn','Ira','Lun','Maer','Nor','Rhea','Sol','Tess','Vey','Wren','Yul'],SIGB=['vin','ra','den','lis','mont','rin','sa','th','vale','wyn','mer','dell'],SIGC=['A.','B.','C.','D.','E.','H.','J.','K.','L.','M.','R.','S.','T.','V.'];
+function sigName(seed){let s=seed%2147483646+1;const r=()=>(s=(s*16807)%2147483647)/2147483647;const p=a=>a[Math.floor(r()*a.length)];return p(SIGA)+p(SIGB)+' '+p(SIGC)}
+function sign(g,x0,y0,seed){const nm=sigName(seed);g.save();g.translate(x0,y0+40);g.rotate(-4*Math.PI/180);g.font='72px "Mrs Saint Delafield"';g.fillStyle='#2a3c66';g.textBaseline='alphabetic';g.fillText(nm,0,0);g.restore()}
 const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 async function draw(nick,race,cls){
  const di0=DD.findIndex(d=>d[1]===cls);const KT=nick+race+cls+(di0>=0?DD[di0][2]:'')+'자리선택자등록여권솔레아 ·1027LV.0123456789';
- try{await Promise.all([['900 56px "Gothic A1"',KT],['800 44px "Gothic A1"',KT],['23px Galmuri9',KT+'이름종족클래스수호별자리발급소지자서명유형발급국여권번호'],['28px Galmuri9','CHOOSER PASSPORT · ARBITER LIGHTHOUSE'],['600 33px "IBM Plex Mono"','CKRSM0123456789'],['600 46px "IBM Plex Mono"','<ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'],['17px Galmuri11','ARBITER LIGHTHOUSE ★ 아비터 등대회 1027'],['22px Galmuri9','LV.1'],['26px Galmuri9',KT],['20px Galmuri9','기계 판독 영역']].map(([f,t])=>document.fonts.load(f,t)))}catch(e){}
+ try{await Promise.all([['900 56px "Gothic A1"',KT],['800 44px "Gothic A1"',KT],['23px Galmuri9',KT+'이름종족클래스수호별자리발급소지자서명유형발급국여권번호'],['28px Galmuri9','CHOOSER PASSPORT · ARBITER LIGHTHOUSE'],['600 33px "IBM Plex Mono"','CKRSM0123456789'],['600 46px "IBM Plex Mono"','<ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'],['17px Galmuri11','ARBITER LIGHTHOUSE ★ 아비터 등대회 1027'],['22px Galmuri9','LV.1'],['26px Galmuri9',KT],['20px Galmuri9','기계 판독 영역'],['72px "Mrs Saint Delafield"',sigName(hash(nick+race+cls))]].map(([f,t])=>document.fonts.load(f,t)))}catch(e){}
  const W=1740,H=1000,P=63,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');const c=C(cls),gc=GRP[c[1]],rc=RACEC[race]||'63,127,224';
  const T=(t,x,y,f,col,al)=>{g.font=f;g.fillStyle=col;g.textAlign=al||'left';g.textBaseline='alphabetic';g.fillText(t,x,y)};
  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
@@ -442,7 +438,7 @@ async function cDawn(g,d,k){const {T,fit,rr,lin,rad,grp,shadow,star}=k;const W=C
  T('위 선택자를 새벽기사단의 기사로 맞이한다.',380,674,'400 18px "Noto Serif KR"','#5a4818','center');
  g.fillStyle='rgba(201,150,43,.7)';g.fillRect(190,712,380,1.2);g.fillRect(190,786,380,1.2);g.fillStyle='rgba(201,150,43,.5)';g.fillRect(380,712,1.2,74);g.fillStyle='rgba(201,150,43,.35)';g.fillRect(190,749,380,.8);
  [['종족',d.race],['직업',d.cls+' · '+d.grp],['소속',d.extra||'제1공격대'],['가입','1027.11 · 솔레아']].forEach(([a,b],i)=>{const x=200+(i%2)*190,y=720+Math.floor(i/2)*37;T(a,x,y+3,'700 13px "Noto Serif KR"','#9a7424');T(b,x+40,y+1,fit(b,'"Noto Serif KR"',15,140,'700'),'#2a2208')});
- T('Arsein',448,790,'42px "Nanum Pen Script"','#23355f','left',-5);g.fillStyle='#7a6430';g.fillRect(436,842,150,1.4);T('새벽기사단 단장',470,848,'400 12px "Noto Serif KR"','#7a6430');
+ T('Arsein',446,782,'54px "Mrs Saint Delafield"','#23355f','left',-5);g.fillStyle='#7a6430';g.fillRect(436,842,150,1.4);T('새벽기사단 단장',470,848,'400 12px "Noto Serif KR"','#7a6430');
  T('No. DAWN-'+d.no,176,850,'400 12px Cinzel','#9a7424','left',0,2);
  const rib=(x,rot,c1)=>grp(x,850,rot,()=>{g.fillStyle=lin(-18,0,18,0,[[0,'#7d1d25'],[.5,c1],[1,'#7d1d25']]);g.beginPath();g.moveTo(-18,0);g.lineTo(18,0);g.lineTo(18,168);g.lineTo(0,148);g.lineTo(-18,168);g.closePath();g.fill()});rib(357,8,'#c23a43');rib(405,-8,'#b8323a');
  shadow(14,8,.35,()=>star(380,864,52,42.6,16,lin(330,814,430,914,[[0,'#fff0b0'],[.5,'#e1b54a'],[1,'#a77c2c']])));star(380,864,26,11.7,8,'#fff2c8')}
@@ -483,7 +479,7 @@ async function cFox(g,d,k){const {T,fit,rr,lin,rad,grp,shadow,flame}=k;const W=C
   const lab=(a,b,y,font,col='#4a2a10')=>{T(a,28,y,'700 14px Gaegu','#b0703a');T(b,96,y-10,font,col)};
   lab('이름',d.nick,114,fit(d.nick,'"Nanum Pen Script"',40,130));lab('종족',d.race,160,'30px "Nanum Pen Script"');lab('클래스',d.cls,196,'30px "Nanum Pen Script"','#2e9e7a');lab('가입','1027.11 · 포레타',232,'26px "Nanum Pen Script"');lab('번호','FOX-'+d.no,272,'700 16px "Nanum Gothic Coding"');
   T(`환영해요, ${d.nick}!`,28,322,fit(`환영해요, ${d.nick}!`,'"Nanum Pen Script"',26,290),'#c5571d');T('금요일 밤마다 같이 놀아요 :)',28,353,'26px "Nanum Pen Script"','#c5571d');
-  T('단비네스튜',170,410,'34px "Nanum Pen Script"','#4a2a10','left',-4);g.fillStyle='rgba(138,74,28,.6)';g.fillRect(160,450,150,1.4);T('여우비 길드마스터',182,454,'400 13px Gaegu','#8a4a1c');
+  T('Danbi',178,400,'50px "Mrs Saint Delafield"','#4a2a10','left',-4);g.fillStyle='rgba(138,74,28,.6)';g.fillRect(160,450,150,1.4);T('여우비 길드마스터',182,454,'400 13px Gaegu','#8a4a1c');
   grp(284,172,8,()=>{shadow(10,6,.25,()=>{g.fillStyle='#fff';rr(-54,-54,108,108,24);g.fill()});g.fillStyle=lin(0,-47,0,47,[[0,'#eafaf3'],[1,'#cdeee0']]);rr(-47,-47,94,94,18);g.fill();if(ce)g.drawImage(ce,-44,-44,88,88)});
   T('모닥불 출석 도장',368,24,'700 22px Gaegu','#8a4a1c');T('금요일 밤 모닥불에 올 때마다 하나씩!',370,56,'400 14px Gaegu','#b0703a');
   for(let i=0;i<12;i++){const c=i%4,r=Math.floor(i/4),x=368+c*76,y=96+r*104;g.setLineDash([4,4]);g.strokeStyle='#f2c9a0';g.lineWidth=1.5;rr(x-6,y-6,60,88,10);g.stroke();g.setLineDash([]);flame(x+2,y+2,44,i===0);T(i===0?'첫 모닥불':String(i+1),x+(i===0?-2:18),y+60,i===0?'18px "Nanum Pen Script"':'400 14px Gaegu',i===0?'#c5571d':'#d0a070')}
@@ -531,12 +527,12 @@ async function cDeep(g,d,k){const {T,fit,rr,lin,rad,grp,shadow,seal}=k;const W=C
   fld('성명','NAME',d.nick,140,80,fit(d.nick,'"Do Hyeon"',30,180));fld('종족','RACE',d.race,140,128,'17px "Do Hyeon"');fld('클래스','CLASS',d.cls+' · '+d.grp,230,128,'17px "Do Hyeon"','#1f6f52');
   fld('대원 번호','NO.','DEEP-'+d.no,140,170,'500 13px "IBM Plex Mono"');fld('가입','JOINED','1027.11',18,222,'17px "Do Hyeon"');fld('배정','POST','에코 전초기지',130,222,'17px "Do Hyeon"');fld('허가 수심','DEPTH','−320 m',250,222,'17px "Do Hyeon"','#c83c32');
   seal(226,270,74,74,-9,'인가','심해탐사대','#c83c32',24,11);
-  T('수심',40,272,'34px "Nanum Pen Script"','#1f4fb8','left',-5);g.fillStyle='rgba(11,30,74,.5)';g.fillRect(18,312,150,1.2);T('탐사대장 서명 · SIGNATURE',18,318,'400 9px "Nanum Gothic Coding"','#5a6f96');
+  T('Susim',30,262,'48px "Mrs Saint Delafield"','#1f4fb8','left',-5);g.fillStyle='rgba(11,30,74,.5)';g.fillRect(18,312,150,1.2);T('탐사대장 서명 · SIGNATURE',18,318,'400 9px "Nanum Gothic Coding"','#5a6f96');
   g.fillStyle='#e6eef6';g.fillRect(0,BH-80,BW/2,80);
-  const l1=pad('D<KRC'+(rom(d.nick)||'DIVER')+'<<'+rom(d.race)+'<'+rom(d.cls),30),l2=pad('DEEP'+d.no+'<KRC102711<<320',29)+cd('DEEP'+d.no);
+  const m1='D<KRC'+(rom(d.nick)||'DIVER')+'<<'+rom(d.race)+'<'+rom(d.cls);const L=Math.max(34,m1.length+2);const l1=pad(m1,L),l2=pad('DEEP'+d.no+'<KRC102711<<320',L-1)+cd('DEEP'+d.no);
   [l1,l2].forEach((ln,i)=>{g.save();g.font='500 15px "IBM Plex Mono"';const w=g.measureText(ln).width;g.translate(14,BH-68+i*26);g.scale((BW/2-28)/w,1);g.fillStyle='#22345c';g.textBaseline='top';g.fillText(ln,0,0);g.restore()});
   const RX=BW/2+20;T('잠수 인가 기록',RX,16,'900 19px "Noto Serif KR"',ink);T('DIVE AUTHORIZATION',RX+1,42,'500 9.5px "IBM Plex Mono"','#3e64c8','left',0,1);g.fillStyle='rgba(11,30,74,.4)';g.fillRect(RX,64,BW/2-40,1.4);
-  [['−40 m','포레타 산호숲',1,'#2e9e7a'],['−320 m','그라딘 철갑 요새',1,'#1f4fb8'],['−1000 m','길드 랭킹 해역',0],['−2000 m','에코 해구 바닥',0]].forEach(([dp,pl,on,col],i)=>{const x=RX+(i%2)*150,y=82+Math.floor(i/2)*150;g.setLineDash([5,4]);g.strokeStyle='rgba(11,30,74,.3)';g.lineWidth=1.5;rr(x,y,136,132,8);g.stroke();g.setLineDash([]);
+  [['−40 m','포레타 산호숲',1,'#2e9e7a'],['−320 m','그라딘 철갑 요새',1,'#1f4fb8'],['−1000 m','빛이 닿지 않는 층',0],['−2000 m','에코 해구 바닥',0]].forEach(([dp,pl,on,col],i)=>{const x=RX+(i%2)*150,y=82+Math.floor(i/2)*150;g.setLineDash([5,4]);g.strokeStyle='rgba(11,30,74,.3)';g.lineWidth=1.5;rr(x,y,136,132,8);g.stroke();g.setLineDash([]);
    T(dp,x+10,y+8,'22px "Do Hyeon"',on?ink:'#9aa8c0');T(pl,x+10,y+36,'400 10px "Nanum Gothic Coding"',on?'#5a6f96':'#aab6c8');
    if(on)grp(x+68,y+87,i%2?6:-7,()=>{g.strokeStyle=col;g.globalAlpha=.88;g.lineWidth=3.5;rr(-52,-29,104,58,6);g.stroke();T('인가',0,-24,'22px "Do Hyeon"',col,'center');T('1027.11',0,6,'500 10px "IBM Plex Mono"',col,'center');g.globalAlpha=1});else T('미인가',x+68,y+82,'16px "Do Hyeon"','#b8c3d4','center')});
   T('이 수첩은 방수 처리되어 있습니다. 잠수 전에 반드시 지니세요.',RX,BH-40,'400 9.5px "Nanum Gothic Coding"','#5a6f96');
@@ -562,7 +558,7 @@ async function cMoon(g,d,k){const {T,fit,rr,lin,grp,shadow,star}=k;const W=CERT.
   T('역할 (자유롭게 골라요)',24,356,'700 12px "Gothic A1"','#8a6fb8');
   let x=24;['연주','무대','소품','관객석'].forEach(r=>{const on=r===(d.extra||'관객석');const tw=r.length*15+30;g.fillStyle=on?'#9b6bd6':'#fff';rr(x,378,tw,34,17);g.fill();g.strokeStyle='#9b6bd6';g.lineWidth=1.6;g.stroke();T(r,x+tw/2,386,'700 14px "Gothic A1"',on?'#fff':'#6a4f94','center');x+=tw+8});
   g.fillStyle=lin(314,372,360,418,[[0,'#ffd1f0'],[.25,'#c8f0ff'],[.5,'#fff5b8'],[.75,'#d6c8ff'],[1,'#ffd1f0']]);g.globalAlpha=.85;rr(314,372,46,46,10);g.fill();g.globalAlpha=1;star(337,395,10,3,4,'#fff');
-  g.fillStyle='#d8c8f0';g.fillRect(24,430,332,1);T('세레나데',30,440,'36px "Nanum Pen Script"','#2c1850','left',-4);g.fillStyle='#8a6fb8';g.fillRect(24,486,150,1.3);T('달빛악단 단장',24,492,'700 11px "Gothic A1"','#8a6fb8');
+  g.fillStyle='#d8c8f0';g.fillRect(24,430,332,1);T('Serenade',30,432,'50px "Mrs Saint Delafield"','#2c1850','left',-4);g.fillStyle='#8a6fb8';g.fillRect(24,486,150,1.3);T('달빛악단 단장',24,492,'700 11px "Gothic A1"','#8a6fb8');
   cs=61;let bx=200;g.fillStyle='#2c1850';while(bx<356){const w=crnd()<.4?4:2;g.fillRect(bx,448,w,44);bx+=w+2+crnd()*3}
   g.fillStyle=lin(0,0,380,0,[[0,'#4a2a86'],[1,'#9b6bd6']]);g.fillRect(0,530,380,50);T('보름 정기 공연 · 무대 뒤 출입 가능',190,546,'700 14px "Gowun Batang"','#fff6e0','center');
   g.fillStyle=lin(0,0,380,580,[[0,'rgba(255,255,255,.22)'],[.35,'rgba(255,255,255,0)'],[.65,'rgba(255,255,255,0)'],[1,'rgba(255,255,255,.12)']]);g.fillRect(0,0,380,580);g.restore()})}
