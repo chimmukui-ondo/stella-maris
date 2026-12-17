@@ -177,7 +177,7 @@ select,input{width:100%;font:600 15.5px "Gothic A1",sans-serif;color:var(--navy)
   <div><label for="fNick">닉네임</label><input id="fNick" maxlength="10" placeholder="예: 별바람" autocomplete="off"></div>
   <div><label for="fRace">종족</label><select id="fRace"></select></div>
   <div><label for="fCls">클래스</label><select id="fCls"></select></div>
-  <div><label for="fMode">여권 색</label><select id="fMode"><option value="day">밝은 바다</option><option value="night">밤바다</option></select></div>
+  <div><label for="fMode">여권 디자인</label><select id="fMode"><optgroup label="밝은 바다"><option value="basic">기본</option><option value="pixel">픽셀</option><option value="sticker">스티커</option></optgroup><optgroup label="밤바다"><option value="night">밤바다</option></optgroup></select></div>
  </div>
  <div class="btns"><button class="b g" id="make">여권 발급</button><button class="b w" id="toRes">결과로 돌아가기</button></div></div>
  <div class="pcol"><div class="card" id="card"><div class="ph"><span><span class="pst"></span> 여권 미리보기<br>카드 크기로 나와요</span></div></div>
@@ -390,8 +390,8 @@ async function draw(nick,race,cls){
  g.restore();g.strokeStyle='#c6dcff';g.lineWidth=3;rr(1.5,1.5,W-3,H-3,44);g.stroke();
  // 가로는 신분증 카드 폭(85.6mm, 300dpi = 1012px), 세로는 낮춘 카드(1012×558)로 줄여서 내보냄
  const out=document.createElement('canvas');out.width=1012;out.height=558;const og=out.getContext('2d');og.imageSmoothingEnabled=true;og.imageSmoothingQuality='high';og.drawImage(cv,0,0,1012,558);return out}
-// 밤바다 여권(다크) — 시안 D를 사이트에 적용
-const NIGHT=(()=>{const W=1740,H=960;
+// 여권 디자인 시안(B 픽셀 · C 스티커 · D 밤바다) — 원본은 design/registry/passport2.tpl.html
+const PSTYLE=(()=>{const W=1740,H=960;
 const svgImg=s=>{const u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));return loadImg(u).then(i=>{URL.revokeObjectURL(u);return i})};
 const mzPad=(g,ln,font,sp,w)=>{g.font=font;if('letterSpacing' in g)g.letterSpacing='0px';const cw=g.measureText('<').width+sp;const n=Math.floor((w+sp)/cw);if(ln.length>=n)return ln;const m=ln.match(/^(.*?)(\d*)$/);return m[1]+'<'.repeat(n-ln.length)+m[2]};
 function kit(g){
@@ -405,6 +405,47 @@ function kit(g){
  const cons=(cls,cx,cy,sz,col,o)=>{const di=DD.findIndex(d=>d[1]===cls);if(di<0)return '';const gm=geo(DD[di],di);const s=sz/200,ox=cx-sz/2,oy=cy-sz/2;g.save();g.globalAlpha=o.a;g.strokeStyle=col;g.lineWidth=o.lw;g.lineCap='round';if(o.dash)g.setLineDash(o.dash);gm.ln.forEach(seq=>{g.beginPath();seq.forEach((j,n)=>{const [x,y]=gm.st[j];n?g.lineTo(ox+x*s,oy+y*s):g.moveTo(ox+x*s,oy+y*s)});g.stroke()});g.setLineDash([]);
   gm.st.forEach((p,j)=>{if(!gm.keep[j])return;const [x,y,m]=p;if(o.pix)px(ox+x*s,oy+y*s,m>=2?7:5,m>=2?'#f5c451':col);else{g.fillStyle=m>=2?'#f5c451':col;g.beginPath();g.arc(ox+x*s,oy+y*s,m>=2?o.big:o.small,0,7);g.fill()}});g.restore();return DD[di][2]+'자리'};
  return {T,fit,rr,lin,px,lh,chip,cons}}
+// ===== B · 픽셀 여권 (카드에 꽉 차게)
+async function PB(d){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');const {T,fit,rr,lin,px,lh,cons}=kit(g);
+ g.fillStyle=lin(0,0,0,H,[[0,'#b6dcff'],[.6,'#e6f3ff'],[1,'#fff4dc']]);g.fillRect(0,0,W,H);
+ let s=9;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<14;i++)px(r()*W,r()*H,7,i%3?'#ffffff':'#f5c451');
+ const P=24,u=12;const notch=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x+u*2,y,w-u*4,h);g.fillRect(x+u,y+u,w-u*2,h-u*2);g.fillRect(x,y+u*2,w,h-u*4)};
+ notch(P,P,W-2*P,H-2*P,'#1b2a4a');notch(P+u,P+u,W-2*P-2*u,H-2*P-2*u,'#ffffff');
+ const hx=P+u*2,hw=W-2*P-u*4;g.fillStyle='#3d7bff';g.fillRect(hx,P+u*2,hw,128);g.fillStyle='#2b5fd6';g.fillRect(hx,P+u*2+116,hw,12);
+ for(let i=0;i<6;i++)px(hx+700+i*150,P+u*2+40+(i%2)*40,6,i%2?'#cfe2ff':'#fff3b0');
+ lh(hx+34,P+u*2+22,8.6);T('선택자 등록 여권',hx+150,P+u*2+86,'58px Galmuri11','#ffffff');T(d.no,W-P-u*2-36,P+u*2+84,'38px GalmuriMono11','#fff3b0','right');
+ const wy=P+u*2+152,ws=H-wy-232,wx=hx+24; const im=await svgImg(EMB[d.cls]||'');if(im)g.drawImage(im,wx+10,wy+6,ws-20,ws-16);
+ g.fillStyle=d.gc;const tw=260;g.fillRect(wx+ws/2-tw/2,wy+ws-30,tw,56);g.fillRect(wx+ws/2-tw/2+8,wy+ws-38,tw-16,72);T(d.grp,wx+ws/2,wy+ws+12,'34px Galmuri11','#fff','center');
+ cons(d.cls,W-300,wy+260,500,d.gc,{a:.28,lw:4,dash:[12,12],pix:true});
+ const fx=wx+ws+60;const L=(k,x,y)=>T(k,x,y,'28px Galmuri9','#3d7bff');
+ L('이름 NAME',fx,wy+34);T(d.nick,fx,wy+120,fit(d.nick,'SZpx Galmuri11',88,W-fx-80),'#1b2a4a');
+ const row=(k,v,x,y,col='#1b2a4a')=>{L(k,x,y);T(v,x,y+60,'46px Galmuri11',col)};
+ row('종족 RACE',d.race,fx,wy+186);row('클래스 CLASS',d.cls+' LV.1',fx+430,wy+186,d.gc);row('수호 별자리',d.star,fx,wy+306,'#b8861a');row('발급 ISSUED','1027 · 솔레아',fx+430,wy+306);
+ L('소지자 서명 SIGNATURE',fx,wy+426);g.save();g.translate(fx+10,wy+508);g.rotate(-4*Math.PI/180);g.font='88px "Mrs Saint Delafield"';g.fillStyle='#2a3c66';g.fillText(d.sig,0,0);g.restore();g.fillStyle='#1b2a4a';for(let x=fx;x<fx+520;x+=20)g.fillRect(x,wy+526,12,5);
+ g.save();g.translate(W-P-210,wy+440);g.rotate(-10*Math.PI/180);const st=['....##....','....##....','...####...','##########','.########.','..######..','..##..##..','.##....##.'];st.forEach((row,yy)=>[...row].forEach((ch,xx)=>{if(ch==='#'){g.fillStyle='rgba(224,176,67,.88)';g.fillRect(-110+xx*22,-96+yy*22,22,22)}}));T('ARBITER 1027',0,110,'28px GalmuriMono11','#c99a2e','center');g.restore();
+ const mz=H-P-u*2-112;g.fillStyle='#eef5ff';g.fillRect(hx,mz,hw,112);g.fillStyle='#1b2a4a';for(let x=hx;x<hx+hw;x+=24)g.fillRect(x,mz,12,5);
+ [d.l1,d.l2].forEach((ln,i)=>T(mzPad(g,ln,'28px GalmuriMono11',5,hw-72),hx+36,mz+50+i*40,'28px GalmuriMono11','#4a5f8a','left',0,5));
+ return cv}
+// ===== C · 스티커 여권 (카드에 꽉 차게)
+async function PC(d){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');const {T,fit,rr,lin,px,lh,chip,cons}=kit(g);
+ rr(0,0,W,H,60);g.save();g.clip();g.fillStyle=lin(0,0,W,H,[[0,'#fffaf2'],[1,'#f1f7ff']]);g.fillRect(0,0,W,H);
+ g.fillStyle='rgba(61,123,255,.07)';for(let y=30;y<H;y+=46)for(let x=30+(Math.round(y/46)%2)*23;x<W;x+=46){g.beginPath();g.arc(x,y,3.6,0,7);g.fill()}
+ g.font='800 44px "Gothic A1"';const hw=g.measureText('선택자 등록 여권').width+190;g.fillStyle='#1b2a4a';rr(56,46,hw,92,46);g.fill();lh(84,62,6);T('선택자 등록 여권',160,108,'800 44px "Gothic A1"','#ffffff');
+ T('CHOOSER PASSPORT · KRC · '+d.no,hw+86,106,'28px Galmuri11','#3d7bff');
+ cons(d.cls,W-250,330,460,'#f5a1b8',{a:.85,lw:5,dash:[2,14],big:13,small:8});
+ const im=await svgImg(EMB[d.cls]||'');const ex=350,ey=500,S=500;
+ if(im){g.save();g.translate(ex,ey);g.rotate(-7*Math.PI/180);g.drawImage(im,-S/2,-S/2,S,S);g.restore()}
+ const nx=700,ny=176;g.save();g.translate(nx,ny);g.rotate(-2*Math.PI/180);g.fillStyle='#ffffff';g.shadowColor='rgba(27,42,74,.15)';g.shadowBlur=18;g.shadowOffsetY=8;rr(0,0,820,190,28);g.fill();g.shadowColor='transparent';
+ T('이름 NAME',44,58,'26px Galmuri9','#3d7bff');T(d.nick,44,156,fit(d.nick,'900 SZpx "Gothic A1"',88,740),'#1b2a4a');
+ [[-36,-18,-14,'#ffd98a'],[700,-20,12,'#a9d6ff']].forEach(([x,y,rot,c])=>{g.save();g.translate(x+70,y+28);g.rotate(rot*Math.PI/180);g.fillStyle=c;g.globalAlpha=.85;g.fillRect(-70,-28,140,56);g.globalAlpha=.35;g.fillStyle='#fff';for(let k=-64;k<70;k+=18)g.fillRect(k,-28,8,56);g.restore()});g.restore();
+ let x=700;const cy0=430;const ch=(k,v,bg,fg)=>{T(k,x+8,cy0-16,'24px Galmuri9','#7a8bb0');const w=chip(v,x,cy0,bg,fg,'800 40px "Gothic A1"',76,36);x+=w+24};
+ ch('종족',d.race,`rgba(${RACEC[d.race]},.18)`,`rgb(${RACEC[d.race]})`);ch('클래스',d.cls+' · LV.1',d.gc,'#fff');ch('직업군',d.grp,'#e6eef9','#1b2a4a');
+ x=700;const cy1=566;T('수호 별자리',x+8,cy1-16,'24px Galmuri9','#7a8bb0');const w1=chip('✦ '+d.star,x,cy1,'#fff3d6','#9a7424','800 40px "Gothic A1"',76,36);T('발급',x+w1+32,cy1-16,'24px Galmuri9','#7a8bb0');chip('1027 · 솔레아',x+w1+24,cy1,'#e6eef9','#1b2a4a','800 40px "Gothic A1"',76,36);
+ T('소지자 서명',708,700,'24px Galmuri9','#7a8bb0');g.save();g.translate(712,786);g.rotate(-4*Math.PI/180);g.font='90px "Mrs Saint Delafield"';g.fillStyle='#2a3c66';g.fillText(d.sig,0,0);g.restore();
+ g.save();g.translate(W-250,706);g.rotate(10*Math.PI/180);g.strokeStyle='rgba(255,111,125,.85)';g.lineWidth=6;rr(-120,-78,240,156,30);g.stroke();T('ARBITER',0,-16,'30px GalmuriMono11','rgba(255,111,125,.95)','center');T('★ 1027 ★',0,34,'34px Galmuri11','rgba(255,111,125,.95)','center');g.restore();
+ const mz=H-122;g.setLineDash([16,12]);g.strokeStyle='#b9cbe8';g.lineWidth=4;g.beginPath();g.moveTo(40,mz);g.lineTo(W-40,mz);g.stroke();g.setLineDash([]);g.fillStyle='#fffaf2';g.beginPath();g.arc(0,mz,26,0,7);g.arc(W,mz,26,0,7);g.fill();
+ g.fillStyle='#f3f8ff';g.fillRect(0,mz+14,W,140);[d.l1,d.l2].forEach((ln,i)=>T(mzPad(g,ln,'500 28px "IBM Plex Mono"',5,W-140),70,mz+56+i*40,'500 28px "IBM Plex Mono"','#7a8bb0','left',0,5));
+ g.restore();g.strokeStyle='#d6e4fb';g.lineWidth=8;rr(4,4,W-8,H-8,56);g.stroke();return cv}
 const cchip=(k,t,cx,y,bg,fg,font,h,pad)=>{const g0=k.g;g0.font=font;const w=g0.measureText(t).width+pad*2;return k.chip(t,cx-w/2,y,bg,fg,font,h,pad)};
 // ===== D · 밤바다 여권
 async function PD(d){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');const k=kit(g);k.g=g;const {T,fit,rr,lin,px,lh,chip,cons}=k;
@@ -429,14 +470,15 @@ async function PD(d){const cv=document.createElement('canvas');cv.width=W;cv.hei
  [d.l1,d.l2].forEach((ln,i)=>T(mzPad(g,ln,'500 28px "IBM Plex Mono"',5,W-128),64,mz+52+i*40,'500 28px "IBM Plex Mono"','#c9d6f2','left',0,5));
  g.restore();g.strokeStyle='rgba(226,194,122,.7)';g.lineWidth=4;rr(10,10,W-20,H-20,48);g.stroke();return cv}
 
-return async(nick,race,cls)=>{const c=CLS.find(x=>x[0]===cls);const [l1,l2,no]=mrz(nick,race,cls);const di=DD.findIndex(x=>x[1]===cls);
+const FN={pixel:PB,sticker:PC,night:PD};
+return async(nick,race,cls,style)=>{const c=CLS.find(x=>x[0]===cls);const [l1,l2,no]=mrz(nick,race,cls);const di=DD.findIndex(x=>x[1]===cls);
  const d={nick,race,cls,grp:c[1],gc:GRP[c[1]],l1,l2,no,star:di>=0?DD[di][2]+'자리':'',sig:sigName(hash(nick+race+cls))};
- const KT=nick+race+cls+d.star+d.grp+'선택자등록여권이름종족클래스수호별자리발급소지자서명여권번호솔레아 ·1027LV.0123456789';
- try{await Promise.all([['900 60px "Gothic A1"',KT],['800 48px "Gothic A1"',KT],['700 30px "Gothic A1"',KT],['24px Galmuri9',KT+'NAMERACECLASSGUARDIANISSUEDSIGNATURE'],['26px Galmuri9','CHOOSER PASSPORT · ARBITER LIGHTHOUSE'],['22px Galmuri9','여권 번호 · KRC'],['20px Galmuri11','ARBITER'],['22px GalmuriMono11','1027'],['600 38px "IBM Plex Mono"',no],['500 28px "IBM Plex Mono"','<ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'],['84px "Mrs Saint Delafield"',d.sig]].map(([f,s])=>document.fonts.load(f,s)))}catch(e){}
- const cv=await PD(d);const out=document.createElement('canvas');out.width=1012;out.height=558;const og=out.getContext('2d');og.imageSmoothingEnabled=true;og.imageSmoothingQuality='high';og.drawImage(cv,0,0,1012,558);return out}})();
+ const KT=nick+race+cls+d.star+d.grp+'선택자등록여권이름종족클래스수호별자리발급소지자서명직업군여권번호솔레아등대회아비터 ·1027LV.0123456789✦★';const EN='CHOOSER PASSPORT · ARBITER LIGHTHOUSE NAME RACE CLASS GUARDIAN ISSUED SIGNATURE KRC 1027 '+no;
+ try{await Promise.all([['900 60px "Gothic A1"',KT],['800 48px "Gothic A1"',KT+EN],['700 30px "Gothic A1"',KT+EN],['24px Galmuri9',KT+EN],['22px Galmuri11',KT+EN],['24px GalmuriMono11',EN+'<ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'],['600 38px "IBM Plex Mono"',EN],['500 28px "IBM Plex Mono"','<ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'],['84px "Mrs Saint Delafield"',d.sig]].map(([f,s])=>document.fonts.load(f,s)))}catch(e){}
+ const cv=await FN[style](d);const out=document.createElement('canvas');out.width=1012;out.height=558;const og=out.getContext('2d');og.imageSmoothingEnabled=true;og.imageSmoothingQuality='high';og.drawImage(cv,0,0,1012,558);return out}})();
 try{const th=localStorage.getItem('sm-theme');if(th==='dark'||(!th&&!matchMedia('(prefers-color-scheme: light)').matches))$('fMode').value='night'}catch(e){}
 $('make').onclick=async()=>{const nick=$('fNick').value.trim()||'이름 없는 선택자',race=$('fRace').value,cls=$('fCls').value;cur=cls;
- $('make').disabled=true;$('make').textContent='발급 중…';const night=$('fMode').value==='night';const cv=night?await NIGHT(nick,race,cls):await draw(nick,race,cls);const url=cv.toDataURL('image/png');
+ $('make').disabled=true;$('make').textContent='발급 중…';const st=$('fMode').value;const cv=st==='basic'?await draw(nick,race,cls):await PSTYLE(nick,race,cls,st);const url=cv.toDataURL('image/png');
  $('card').innerHTML=`<img src="${url}" alt="${esc(nick)}의 선택자 등록 여권 — ${esc(race)} ${esc(cls)}">`;$('dlRow').hidden=false;$('make').disabled=false;$('make').textContent='다시 발급';
  $('dl').onclick=()=>{try{const a=document.createElement('a');a.href=url;a.download=`선택자여권_${nick}.png`;document.body.appendChild(a);a.click();a.remove()}catch(e){}$('dlNote').textContent='저장이 안 되면 이미지를 길게 누르거나 오른쪽 클릭으로 저장하세요.'};
  $('card').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})};
