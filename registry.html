@@ -483,7 +483,7 @@ async function cFox(g,d,k){const {T,fit,rr,lin,rad,grp,shadow,flame}=k;const W=C
   lab('이름',d.nick,114,fit(d.nick,'"Nanum Pen Script"',40,130));lab('종족',d.race,160,'30px "Nanum Pen Script"');lab('클래스',d.cls,196,'30px "Nanum Pen Script"','#2e9e7a');lab('가입','1027.11 · 포레타',232,'26px "Nanum Pen Script"');lab('번호','FOX-'+d.no,272,'700 16px "Nanum Gothic Coding"');
   T(`환영해요, ${d.nick}!`,28,322,fit(`환영해요, ${d.nick}!`,'"Nanum Pen Script"',26,290),'#c5571d');T('금요일 밤마다 같이 놀아요 :)',28,353,'26px "Nanum Pen Script"','#c5571d');
   T('Danbi',178,400,'50px "Mrs Saint Delafield"','#4a2a10','left',-4);g.fillStyle='rgba(138,74,28,.6)';g.fillRect(160,450,150,1.4);T('여우비 길드마스터',182,454,'400 13px Gaegu','#8a4a1c');
-  grp(284,172,8,()=>{shadow(10,6,.25,()=>{g.fillStyle='#fff';rr(-54,-54,108,108,24);g.fill()});g.fillStyle=lin(0,-47,0,47,[[0,'#eafaf3'],[1,'#cdeee0']]);rr(-47,-47,94,94,18);g.fill();if(ce)g.drawImage(ce,-44,-44,88,88)});
+  if(ce)g.drawImage(ce,284-56,172-56,112,112);
   T('모닥불 출석 도장',368,24,'700 22px Gaegu','#8a4a1c');T('금요일 밤 모닥불에 올 때마다 하나씩!',370,56,'400 14px Gaegu','#b0703a');
   for(let i=0;i<12;i++){const c=i%4,r=Math.floor(i/4),x=368+c*76,y=96+r*104;g.setLineDash([4,4]);g.strokeStyle='#f2c9a0';g.lineWidth=1.5;rr(x-6,y-6,60,88,10);g.stroke();g.setLineDash([]);flame(x+2,y+2,44,i===0);T(i===0?'첫 모닥불':String(i+1),x+(i===0?-2:18),y+60,i===0?'18px "Nanum Pen Script"':'400 14px Gaegu',i===0?'#c5571d':'#d0a070')}
   g.fillStyle='#fff0d8';rr(368,412,286,62,10);g.fill();g.strokeStyle='rgba(242,140,56,.6)';g.lineWidth=1.5;g.stroke();T('12개 모으면',384,420,'700 16px Gaegu','#8a4a1c');T('단비 스튜 한 그릇 무료!',384,442,'700 20px Gaegu','#c5571d')});
@@ -525,15 +525,15 @@ async function cDeep(g,d,k){const {T,fit,rr,lin,rad,grp,shadow,seal}=k;const W=C
   g.strokeStyle='rgba(62,100,200,.07)';g.lineWidth=1.5;for(let p=0;p<2;p++)for(let kk=0;kk<9;kk++){g.beginPath();for(let x=0;x<=BW/2;x+=6){const y=40+kk*48+Math.sin(x/BW*4*Math.PI)*-7;x?g.lineTo(p*BW/2+x,y):g.moveTo(p*BW/2+x,y)}g.stroke()}
   g.fillStyle=lin(BW/2-6,0,BW/2+6,0,[[0,'rgba(0,0,0,0)'],[.5,'rgba(0,0,0,.14)'],[1,'rgba(0,0,0,0)']]);g.fillRect(BW/2-6,0,12,BH);
   if(gi)g.drawImage(gi,18,16,40,40);T('심해탐사대 대원 등록증',64,16,'900 19px "Noto Serif KR"',ink);T('DEEP DIVERS · MEMBER REGISTRATION',65,42,'500 9.5px "IBM Plex Mono"','#3e64c8','left',0,1);g.fillStyle='rgba(11,30,74,.4)';g.fillRect(18,64,BW/2-36,1.4);
-  g.fillStyle=lin(0,80,0,212,[[0,'#cfe6fb'],[1,'#eef6ff']]);rr(18,80,108,132,6);g.fill();g.strokeStyle='rgba(11,30,74,.35)';g.lineWidth=1;g.stroke();if(ce)g.drawImage(ce,22,92,100,100);
+  if(ce)g.drawImage(ce,14,88,116,116);
   const fld=(a,en,v,x,y,font,col=ink)=>{T(`${a} ${en}`,x,y,'400 9px "Nanum Gothic Coding"','#5a6f96');T(v,x,y+12,font,col)};
   fld('성명','NAME',d.nick,140,80,fit(d.nick,'"Do Hyeon"',30,180));fld('종족','RACE',d.race,140,128,'17px "Do Hyeon"');fld('클래스','CLASS',d.cls+' · '+d.grp,230,128,'17px "Do Hyeon"','#1f6f52');
   fld('대원 번호','NO.','DEEP-'+d.no,140,170,'500 13px "IBM Plex Mono"');fld('가입','JOINED','1027.11',18,222,'17px "Do Hyeon"');fld('배정','POST','에코 전초기지',130,222,'17px "Do Hyeon"');fld('허가 수심','DEPTH','−320 m',250,222,'17px "Do Hyeon"','#c83c32');
   seal(226,270,74,74,-9,'인가','심해탐사대','#c83c32',24,11);
   T('Susim',30,262,'48px "Mrs Saint Delafield"','#1f4fb8','left',-5);g.fillStyle='rgba(11,30,74,.5)';g.fillRect(18,312,150,1.2);T('탐사대장 서명 · SIGNATURE',18,318,'400 9px "Nanum Gothic Coding"','#5a6f96');
   g.fillStyle='#e6eef6';g.fillRect(0,BH-80,BW/2,80);
-  const m1='D<KRC'+(rom(d.nick)||'DIVER')+'<<'+rom(d.race)+'<'+rom(d.cls);const L=Math.max(34,m1.length+2);const l1=pad(m1,L),l2=pad('DEEP'+d.no+'<KRC102711<<320',L-1)+cd('DEEP'+d.no);
-  [l1,l2].forEach((ln,i)=>{g.save();g.font='500 15px "IBM Plex Mono"';const w=g.measureText(ln).width;g.translate(14,BH-68+i*26);g.scale((BW/2-28)/w,1);g.fillStyle='#22345c';g.textBaseline='top';g.fillText(ln,0,0);g.restore()});
+  const m1='D<KRC'+(rom(d.nick)||'DIVER')+'<<'+rom(d.race)+'<'+rom(d.cls);g.font='500 13px "IBM Plex Mono"';const L=Math.max(m1.length+2,Math.floor((BW/2-28+1.5)/(g.measureText('<').width+1.5)));const l1=pad(m1,L),l2=pad('DEEP'+d.no+'<KRC102711<<320',L-1)+cd('DEEP'+d.no);
+  [l1,l2].forEach((ln,i)=>{g.save();g.font='500 13px "IBM Plex Mono"';if('letterSpacing' in g)g.letterSpacing='1.5px';g.translate(14,BH-64+i*26);g.fillStyle='#22345c';g.textBaseline='top';g.fillText(ln,0,0);g.restore()});
   const RX=BW/2+20;T('잠수 인가 기록',RX,16,'900 19px "Noto Serif KR"',ink);T('DIVE AUTHORIZATION',RX+1,42,'500 9.5px "IBM Plex Mono"','#3e64c8','left',0,1);g.fillStyle='rgba(11,30,74,.4)';g.fillRect(RX,64,BW/2-40,1.4);
   [['−40 m','포레타 산호숲',1,'#2e9e7a'],['−320 m','그라딘 철갑 요새',1,'#1f4fb8'],['−1000 m','빛이 닿지 않는 층',0],['−2000 m','에코 해구 바닥',0]].forEach(([dp,pl,on,col],i)=>{const x=RX+(i%2)*150,y=82+Math.floor(i/2)*150;g.setLineDash([5,4]);g.strokeStyle='rgba(11,30,74,.3)';g.lineWidth=1.5;rr(x,y,136,132,8);g.stroke();g.setLineDash([]);
    T(dp,x+10,y+8,'22px "Do Hyeon"',on?ink:'#9aa8c0');T(pl,x+10,y+36,'400 10px "Nanum Gothic Coding"',on?'#5a6f96':'#aab6c8');
@@ -555,7 +555,7 @@ async function cMoon(g,d,k){const {T,fit,rr,lin,grp,shadow,star}=k;const W=CERT.
   g.fillStyle=lin(0,0,380,0,[[0,'#4a2a86'],[1,'#9b6bd6']]);g.fillRect(0,0,380,150);g.fillStyle='#2a1548';rr(150,18,80,14,7);g.fill();
   if(gi)g.drawImage(gi,24,48,64,64);T('MOONLIGHT ENSEMBLE',98,54,'700 15px Cinzel','#fff6e0','left',0,1.5);T('달빛악단 · BACKSTAGE PASS',98,78,'700 17px "Gowun Batang"','#fff6e0');
   g.fillStyle='#f5c451';rr(98,108,96,26,13);g.fill();T('MEMBER',146,114,'700 12px Cinzel','#2a1548','center',0,1.5);
-  g.fillStyle=lin(0,176,0,336,[[0,'#e9dcff'],[1,'#fff1d6']]);rr(24,176,140,160,16);g.fill();if(ce)g.drawImage(ce,30,192,128,128);
+  if(ce)g.drawImage(ce,20,182,148,148);
   T(d.nick,182,176,fit(d.nick,'"Gowun Batang"',44,176,'700'),'#2c1850');T(`${d.race} · ${d.cls}`,184,236,fit(`${d.race} · ${d.cls}`,'"Gowun Batang"',18,176,'700'),'#3fb68b');
   T('가입',184,274,'700 12px "Gothic A1"','#8a6fb8');T('1027.11 · 솔레아 광장',220,273,'900 14px "Gothic A1"','#2c1850');T('번호',184,298,'700 12px "Gothic A1"','#8a6fb8');T('MOON-'+d.no,220,297,'500 13px "IBM Plex Mono"','#2c1850');
   T('역할 (자유롭게 골라요)',24,356,'700 12px "Gothic A1"','#8a6fb8');
