@@ -12,6 +12,7 @@ body{margin:0;min-height:100vh;color:var(--navy);font:15px/1.65 "Gothic A1",syst
 .sky i.g{background:var(--gold)}
 @keyframes tw{50%{opacity:.25}}
 .in{position:relative;max-width:820px;margin:0 auto;padding:22px 16px 60px}
+.cel{display:block;margin:18px auto 0;color:var(--blue);opacity:.55}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px;font:800 15px "Gothic A1",sans-serif}
 .brand svg{width:30px;height:30px}
@@ -155,7 +156,7 @@ select,input{width:100%;font:600 15.5px "Gothic A1",sans-serif;color:var(--navy)
  <div><div class="talk"><div class="face"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="1" height="1" fill="#f5c451"/><rect x="5" y="0" width="1" height="1" fill="#f5c451"/><rect x="3" y="1" width="1" height="1" fill="#f5c451"/><rect x="4" y="1" width="1" height="1" fill="#fff3b0"/><rect x="5" y="1" width="1" height="1" fill="#fff3b0"/><rect x="6" y="1" width="1" height="1" fill="#f5c451"/><rect x="3" y="2" width="1" height="1" fill="#1b2a4a"/><rect x="4" y="2" width="1" height="1" fill="#1b2a4a"/><rect x="5" y="2" width="1" height="1" fill="#1b2a4a"/><rect x="6" y="2" width="1" height="1" fill="#1b2a4a"/><rect x="4" y="3" width="1" height="1" fill="#ffffff"/><rect x="5" y="3" width="1" height="1" fill="#ffffff"/><rect x="3" y="4" width="1" height="1" fill="#ff6f7d"/><rect x="4" y="4" width="1" height="1" fill="#ffffff"/><rect x="5" y="4" width="1" height="1" fill="#ffffff"/><rect x="6" y="4" width="1" height="1" fill="#ff6f7d"/><rect x="3" y="5" width="1" height="1" fill="#ffffff"/><rect x="4" y="5" width="1" height="1" fill="#ff6f7d"/><rect x="5" y="5" width="1" height="1" fill="#ff6f7d"/><rect x="6" y="5" width="1" height="1" fill="#ffffff"/><rect x="3" y="6" width="1" height="1" fill="#ff6f7d"/><rect x="4" y="6" width="1" height="1" fill="#ffffff"/><rect x="5" y="6" width="1" height="1" fill="#ffffff"/><rect x="6" y="6" width="1" height="1" fill="#ff6f7d"/><rect x="2" y="7" width="1" height="1" fill="#1b2a4a"/><rect x="3" y="7" width="1" height="1" fill="#1b2a4a"/><rect x="4" y="7" width="1" height="1" fill="#1b2a4a"/><rect x="5" y="7" width="1" height="1" fill="#1b2a4a"/><rect x="6" y="7" width="1" height="1" fill="#1b2a4a"/><rect x="7" y="7" width="1" height="1" fill="#1b2a4a"/><rect x="1" y="8" width="1" height="1" fill="#3d7bff"/><rect x="2" y="8" width="1" height="1" fill="#3d7bff"/><rect x="3" y="8" width="1" height="1" fill="#3d7bff"/><rect x="4" y="8" width="1" height="1" fill="#3d7bff"/><rect x="5" y="8" width="1" height="1" fill="#3d7bff"/><rect x="6" y="8" width="1" height="1" fill="#3d7bff"/><rect x="7" y="8" width="1" height="1" fill="#3d7bff"/><rect x="8" y="8" width="1" height="1" fill="#3d7bff"/><rect x="0" y="9" width="1" height="1" fill="#3d7bff"/><rect x="1" y="9" width="1" height="1" fill="#3d7bff"/><rect x="2" y="9" width="1" height="1" fill="#8fc1ff"/><rect x="3" y="9" width="1" height="1" fill="#3d7bff"/><rect x="4" y="9" width="1" height="1" fill="#3d7bff"/><rect x="5" y="9" width="1" height="1" fill="#3d7bff"/><rect x="6" y="9" width="1" height="1" fill="#3d7bff"/><rect x="7" y="9" width="1" height="1" fill="#8fc1ff"/><rect x="8" y="9" width="1" height="1" fill="#3d7bff"/><rect x="9" y="9" width="1" height="1" fill="#3d7bff"/></svg></div><div><span class="who">등대지기 리오넬</span><p class="say" id="boot"></p></div></div>
  <div class="btns"><button class="b" id="start">클래스 적성 검사</button><button class="b w" id="gstart">길드 궁합 테스트</button><button class="b w" id="skip">클래스 직접 고르기</button></div></div>
  <ol class="flow"><li><b>01</b><span>클래스 적성 검사<small>질문 12개 · 25개 클래스 중 상위 3개</small></span></li><li><b>02</b><span>길드 궁합 테스트<small>질문 12개 · 여섯 길드와의 궁합 (선택)</small></span></li><li><b>03</b><span>등록 정보<small>닉네임 · 종족 · 클래스</small></span></li><li><b>04</b><span>여권 발급<small>이미지로 저장</small></span></li></ol>
-</div></div></section>
+</div></div><canvas class="cel" data-celesta="WELCOME CHOOSER" data-size="16" aria-hidden="true"></canvas></section>
 
 <section class="step" id="s1"><div class="win"><div class="wh"><span><span class="pst"></span> <span id="qtitle">적성 검사</span></span><span id="qc">1 / 12</span></div><div class="wb qlay">
  <aside class="qside"><div class="face"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="1" height="1" fill="#f5c451"/><rect x="5" y="0" width="1" height="1" fill="#f5c451"/><rect x="3" y="1" width="1" height="1" fill="#f5c451"/><rect x="4" y="1" width="1" height="1" fill="#fff3b0"/><rect x="5" y="1" width="1" height="1" fill="#fff3b0"/><rect x="6" y="1" width="1" height="1" fill="#f5c451"/><rect x="3" y="2" width="1" height="1" fill="#1b2a4a"/><rect x="4" y="2" width="1" height="1" fill="#1b2a4a"/><rect x="5" y="2" width="1" height="1" fill="#1b2a4a"/><rect x="6" y="2" width="1" height="1" fill="#1b2a4a"/><rect x="4" y="3" width="1" height="1" fill="#ffffff"/><rect x="5" y="3" width="1" height="1" fill="#ffffff"/><rect x="3" y="4" width="1" height="1" fill="#ff6f7d"/><rect x="4" y="4" width="1" height="1" fill="#ffffff"/><rect x="5" y="4" width="1" height="1" fill="#ffffff"/><rect x="6" y="4" width="1" height="1" fill="#ff6f7d"/><rect x="3" y="5" width="1" height="1" fill="#ffffff"/><rect x="4" y="5" width="1" height="1" fill="#ff6f7d"/><rect x="5" y="5" width="1" height="1" fill="#ff6f7d"/><rect x="6" y="5" width="1" height="1" fill="#ffffff"/><rect x="3" y="6" width="1" height="1" fill="#ff6f7d"/><rect x="4" y="6" width="1" height="1" fill="#ffffff"/><rect x="5" y="6" width="1" height="1" fill="#ffffff"/><rect x="6" y="6" width="1" height="1" fill="#ff6f7d"/><rect x="2" y="7" width="1" height="1" fill="#1b2a4a"/><rect x="3" y="7" width="1" height="1" fill="#1b2a4a"/><rect x="4" y="7" width="1" height="1" fill="#1b2a4a"/><rect x="5" y="7" width="1" height="1" fill="#1b2a4a"/><rect x="6" y="7" width="1" height="1" fill="#1b2a4a"/><rect x="7" y="7" width="1" height="1" fill="#1b2a4a"/><rect x="1" y="8" width="1" height="1" fill="#3d7bff"/><rect x="2" y="8" width="1" height="1" fill="#3d7bff"/><rect x="3" y="8" width="1" height="1" fill="#3d7bff"/><rect x="4" y="8" width="1" height="1" fill="#3d7bff"/><rect x="5" y="8" width="1" height="1" fill="#3d7bff"/><rect x="6" y="8" width="1" height="1" fill="#3d7bff"/><rect x="7" y="8" width="1" height="1" fill="#3d7bff"/><rect x="8" y="8" width="1" height="1" fill="#3d7bff"/><rect x="0" y="9" width="1" height="1" fill="#3d7bff"/><rect x="1" y="9" width="1" height="1" fill="#3d7bff"/><rect x="2" y="9" width="1" height="1" fill="#8fc1ff"/><rect x="3" y="9" width="1" height="1" fill="#3d7bff"/><rect x="4" y="9" width="1" height="1" fill="#3d7bff"/><rect x="5" y="9" width="1" height="1" fill="#3d7bff"/><rect x="6" y="9" width="1" height="1" fill="#3d7bff"/><rect x="7" y="9" width="1" height="1" fill="#8fc1ff"/><rect x="8" y="9" width="1" height="1" fill="#3d7bff"/><rect x="9" y="9" width="1" height="1" fill="#3d7bff"/></svg></div><p class="qn"><b id="qn">01</b><span>/ 12</span></p><div class="stars" id="stars"></div><p class="hint">키보드 1–4로도 고를 수 있어요</p></aside>
@@ -389,7 +390,8 @@ async function draw(nick,race,cls){
  // 기계 판독 줄
  gr=g.createLinearGradient(0,mz,0,H);gr.addColorStop(0,'rgba(234,243,255,.96)');gr.addColorStop(1,'rgba(225,238,255,.96)');g.fillStyle=gr;g.fillRect(0,mz,W,H-mz);g.fillStyle='#d6e4fb';g.fillRect(0,mz,W,3);
  g.font='20px Galmuri9';const lw=g.measureText('기계 판독 영역').width+36;g.fillStyle='#fff';rr(P,mz-20,lw,38,19);g.fill();g.strokeStyle='#d6e4fb';g.lineWidth=2;g.stroke();T('기계 판독 영역',P+lw/2,mz+6,'20px Galmuri9','#5b6d92','center');
- [l1,l2].forEach((ln,i)=>{g.save();g.font='500 32px "IBM Plex Mono"';g.textAlign='left';const n=Math.floor((W-2*P+6)/(g.measureText('<').width+6));if(ln.length<n){const m=ln.match(/^(.*?)(\d*)$/);ln=m[1]+'<'.repeat(n-ln.length)+m[2]}if('letterSpacing' in g)g.letterSpacing='6px';g.fillStyle='#3a4f7a';g.fillText(ln,P,mz+(i?92:50));g.restore()});
+ // 판독 줄 — 셀레스타 문자(물결 문자)
+ [l1,l2].forEach((ln,i)=>CELESTA.fill(g,ln,P,mz+12+i*46,30,'#3a4f7a',W-2*P));
  g.restore();g.strokeStyle='#c6dcff';g.lineWidth=3;rr(1.5,1.5,W-3,H-3,44);g.stroke();
  // 가로는 신분증 카드 폭(85.6mm, 300dpi = 1012px), 세로는 낮춘 카드(1012×558)로 줄여서 내보냄
  const out=document.createElement('canvas');out.width=1012;out.height=558;const og=out.getContext('2d');og.imageSmoothingEnabled=true;og.imageSmoothingQuality='high';og.drawImage(cv,0,0,1012,558);return out}
@@ -427,7 +429,7 @@ async function PB(d){const cv=document.createElement('canvas');cv.width=W;cv.hei
  L('소지자 서명 SIGNATURE',fx,wy+426);g.save();g.translate(fx+10,wy+508);g.rotate(-4*Math.PI/180);g.font='88px "Mrs Saint Delafield"';g.fillStyle='#2a3c66';g.fillText(d.sig,0,0);g.restore();g.fillStyle='#1b2a4a';for(let x=fx;x<fx+520;x+=20)g.fillRect(x,wy+526,12,5);
  g.save();g.translate(W-P-210,wy+440);g.rotate(-10*Math.PI/180);const st=['....##....','....##....','...####...','##########','.########.','..######..','..##..##..','.##....##.'];st.forEach((row,yy)=>[...row].forEach((ch,xx)=>{if(ch==='#'){g.fillStyle='rgba(224,176,67,.88)';g.fillRect(-110+xx*22,-96+yy*22,22,22)}}));T('ARBITER 1027',0,110,'28px GalmuriMono11','#c99a2e','center');g.restore();
  const mz=H-P-u*2-112;g.fillStyle='#eef5ff';g.fillRect(hx,mz,hw,112);g.fillStyle='#1b2a4a';for(let x=hx;x<hx+hw;x+=24)g.fillRect(x,mz,12,5);
- [d.l1,d.l2].forEach((ln,i)=>T(mzPad(g,ln,'28px GalmuriMono11',5,hw-72),hx+36,mz+50+i*40,'28px GalmuriMono11','#4a5f8a','left',0,5));
+ [d.l1,d.l2].forEach((ln,i)=>CELESTA.fill(g,ln,hx+36,mz+12+i*46,30,'#4a5f8a',hw-72));
  return cv}
 // ===== C · 스티커 여권 (카드에 꽉 차게)
 async function PC(d){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');const {T,fit,rr,lin,px,lh,chip,cons}=kit(g);
@@ -447,7 +449,7 @@ async function PC(d){const cv=document.createElement('canvas');cv.width=W;cv.hei
  T('소지자 서명',708,700,'24px Galmuri9','#7a8bb0');g.save();g.translate(712,786);g.rotate(-4*Math.PI/180);g.font='90px "Mrs Saint Delafield"';g.fillStyle='#2a3c66';g.fillText(d.sig,0,0);g.restore();
  g.save();g.translate(W-250,706);g.rotate(10*Math.PI/180);g.strokeStyle='rgba(255,111,125,.85)';g.lineWidth=6;rr(-120,-78,240,156,30);g.stroke();T('ARBITER',0,-16,'30px GalmuriMono11','rgba(255,111,125,.95)','center');T('★ 1027 ★',0,34,'34px Galmuri11','rgba(255,111,125,.95)','center');g.restore();
  const mz=H-122;g.setLineDash([16,12]);g.strokeStyle='#b9cbe8';g.lineWidth=4;g.beginPath();g.moveTo(40,mz);g.lineTo(W-40,mz);g.stroke();g.setLineDash([]);g.fillStyle='#fffaf2';g.beginPath();g.arc(0,mz,26,0,7);g.arc(W,mz,26,0,7);g.fill();
- g.fillStyle='#f3f8ff';g.fillRect(0,mz+14,W,140);[d.l1,d.l2].forEach((ln,i)=>T(mzPad(g,ln,'500 28px "IBM Plex Mono"',5,W-140),70,mz+56+i*40,'500 28px "IBM Plex Mono"','#7a8bb0','left',0,5));
+ g.fillStyle='#f3f8ff';g.fillRect(0,mz+14,W,140);[d.l1,d.l2].forEach((ln,i)=>CELESTA.fill(g,ln,70,mz+22+i*46,30,'#7a8bb0',W-140));
  g.restore();g.strokeStyle='#d6e4fb';g.lineWidth=8;rr(4,4,W-8,H-8,56);g.stroke();return cv}
 const cchip=(k,t,cx,y,bg,fg,font,h,pad)=>{const g0=k.g;g0.font=font;const w=g0.measureText(t).width+pad*2;return k.chip(t,cx-w/2,y,bg,fg,font,h,pad)};
 // ===== D · 밤바다 여권
@@ -470,7 +472,7 @@ async function PD(d){const cv=document.createElement('canvas');cv.width=W;cv.hei
  g.save();g.translate(W-64-104,664);g.rotate(-12*Math.PI/180);g.strokeStyle='#e2c27a';g.lineWidth=5;g.beginPath();g.arc(0,0,100,0,7);g.stroke();g.lineWidth=2;g.setLineDash([4,7]);g.beginPath();g.arc(0,0,84,0,7);g.stroke();g.setLineDash([]);
   g.fillStyle='#f5c451';g.beginPath();g.moveTo(0,-38);g.lineTo(7,-8);g.lineTo(36,0);g.lineTo(7,8);g.lineTo(0,38);g.lineTo(-7,8);g.lineTo(-36,0);g.lineTo(-7,-8);g.closePath();g.fill();T('ARBITER',0,-52,'20px Galmuri11','#e2c27a','center',0,2);T('1027',0,66,'22px GalmuriMono11','#e2c27a','center',0,2);g.restore();
  const mz=H-120;g.fillStyle='rgba(4,8,20,.72)';g.fillRect(0,mz,W,120);g.fillStyle='rgba(245,196,81,.4)';g.fillRect(0,mz,W,3);
- [d.l1,d.l2].forEach((ln,i)=>T(mzPad(g,ln,'500 28px "IBM Plex Mono"',5,W-128),64,mz+52+i*40,'500 28px "IBM Plex Mono"','#c9d6f2','left',0,5));
+ [d.l1,d.l2].forEach((ln,i)=>CELESTA.fill(g,ln,64,mz+14+i*48,30,'#c9d6f2',W-128));
  g.restore();g.strokeStyle='rgba(226,194,122,.7)';g.lineWidth=4;rr(10,10,W-20,H-20,48);g.stroke();return cv}
 
 const FN={pixel:PB,sticker:PC,night:PD};
@@ -515,6 +517,7 @@ async function drawBack(nick,race,cls,night){let ports={};try{ports=JSON.parse(l
  if(cnt===6){g.save();g.translate(W/2,H-66);g.rotate(-.06);g.fillStyle='#f5c451';rr(-170,-34,340,60,30);g.fill();g.fillStyle='#1b2a4a';g.font='36px "Great Vibes"';g.textAlign='center';g.fillText('Starsea Voyage ★',0,10);g.restore()}
  g.restore();g.strokeStyle=night?'rgba(226,194,122,.7)':'#c6dcff';g.lineWidth=night?4:3;rr(night?10:1.5,night?10:1.5,W-(night?20:3),H-(night?20:3),night?48:44);g.stroke();
  const out=document.createElement('canvas');out.width=1012;out.height=558;const og=out.getContext('2d');og.imageSmoothingQuality='high';og.drawImage(cv,0,0,1012,558);return out}
+try{document.fonts.ready.then(()=>CELESTA.canvases(document))}catch(e){}
 $('make').onclick=async()=>{const nick=$('fNick').value.trim()||'이름 없는 선택자',race=$('fRace').value,cls=$('fCls').value;cur=cls;
  $('make').disabled=true;$('make').textContent='발급 중…';const st=$('fMode').value;const cv=st==='basic'?await draw(nick,race,cls):await PSTYLE(nick,race,cls,st);const url=cv.toDataURL('image/png');
  $('card').innerHTML=`<img src="${url}" alt="${esc(nick)}의 선택자 등록 여권 — ${esc(race)} ${esc(cls)}">`;$('dlRow').hidden=false;$('make').disabled=false;$('make').textContent='다시 발급';
@@ -532,6 +535,7 @@ const CELESTA=(()=>{const SLOT={UL:{y:.65,ox:0},UR:{y:.65,ox:2},LL:{y:1.4,ox:0},
  const combos=[...one,...two.filter((c,i)=>i%2===0),...two.filter((c,i)=>i%2===1)];const SK={};
  'BCDFGHJKLMNPQRSTVWXYZ'.split('').forEach((c,i)=>{SK[c]={br:combos[i]}});
  SK.A={top:'dot'};SK.E={top:'dot',br:[['LL','d']]};SK.I={top:'dot',br:[['LR','d']]};SK.O={top:'ring'};SK.U={top:'dot',br:[['UL','f'],['UR','f']]};
+ SK['<']={raw:'02-12'};// 채움 글자(빈칸 기호) — 바닥의 짧은 물결 갈고리
  Object.entries({'0':'02-22 d11','1':'02-22 02-01','2':'02-22 02-01 22-21','3':'02-22 02-01 12-11 22-21','4':'02-22 02-00','5':'02-22 02-00 22-21','6':'02-22 02-00 12-11 22-21','7':'02-22 02-00 22-20','8':'02-22 02-00 12-10 22-20','9':'02-22 02-00 12-11 22-20'}).forEach(([k,v])=>SK[k]={raw:v});
  const P=(x,y,ox)=>[ox+4+x*8+(2-y)*1.6,8+y*14];
  const parse=(ch,ox)=>{const g=SK[ch];if(!g)return [];if(g.raw)return g.raw.split(' ').map(t=>t[0]==='d'?{dot:P(+t[1],+t[2],ox)}:{pts:t.split('-').map(q=>P(+q[0],+q[1],ox))});
@@ -548,7 +552,13 @@ const CELESTA=(()=>{const SLOT={UL:{y:.65,ox:0},UR:{y:.65,ox:2},LL:{y:1.4,ox:0},
    const p=st.pts;g.beginPath();g.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length-1;i++){const m=[(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2];g.quadraticCurveTo(p[i][0],p[i][1],m[0],m[1])}
    const L=p[p.length-1];g.lineTo(L[0],L[1]);g.quadraticCurveTo(L[0]+2.5,L[1]-1,L[0]+3,L[1]-3.5);g.stroke()});ox+=CW});
   g.restore();return w};
- return {draw,width}})();
+ // 판독 줄처럼 정해진 폭을 채움(끝의 확인 숫자는 맨 끝에 둠)
+ const fill=(g,text,x,y,size,color,w)=>{const cw=CW*size/40,n=Math.floor((w-6*size/40)/cw);let t=String(text).toUpperCase();if(t.length<n){const m=t.match(/^(.*?)(\d*)$/);t=m[1]+'<'.repeat(n-t.length)+m[2]}return draw(g,t.slice(0,n),x,y,size,color)};
+ // 페이지 안 <canvas data-celesta="글" data-size="20"> 를 그 요소의 글자색으로 그림
+ const canvases=(root=document)=>{const dpr=Math.min(2,window.devicePixelRatio||1);root.querySelectorAll('canvas[data-celesta]').forEach(el=>{const t=el.dataset.celesta,sz=+el.dataset.size||20,w=width(t,sz),h=sz*46/40+4;el.width=Math.ceil(w*dpr);el.height=Math.ceil(h*dpr);el.style.width=w+'px';el.style.height=h+'px';const g=el.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);draw(g,t,0,0,sz,getComputedStyle(el).color)})};
+ // 해독표: A–Z · 0–9
+ const table=(el,size=24)=>{if(!el)return;el.innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'].map(ch=>`<span class="cl"><canvas data-celesta="${ch}" data-size="${size}"></canvas><b>${ch}</b></span>`).join('');canvases(el)};
+ return {draw,width,fill,canvases,table}})();
 
 // ---- 길드 증서 (Figma 「3차 시안 · 길드 증서」 확정본을 캔버스로 옮김) — 760×1000
 const CERT={W:760,H:1000};

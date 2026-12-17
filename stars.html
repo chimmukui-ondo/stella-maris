@@ -110,6 +110,8 @@ aside.card{position:sticky;top:12px;background:var(--bg2);border:1px solid var(-
 .badge.n{background:var(--null);color:#fff}.badge.r{background:color-mix(in srgb,var(--null) 30%,var(--bg3));color:var(--ink)}
 .card p{margin:0 0 10px;font-size:14.5px}.card .mu{color:var(--mute);font-size:14px}
 .go{display:inline-flex;align-items:center;min-height:36px;font-size:13.5px;font-weight:700;color:var(--blue);text-decoration:none}
+.mh .cel{display:block;margin-top:6px;color:var(--gold);opacity:.6}
+.dec{margin-top:12px;color:var(--mute);font-size:13px}.dec summary{cursor:pointer;color:var(--gold);font-weight:700;padding:6px 0}.dec p{margin:4px 0 10px}.dect{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}.dect .cl{display:grid;place-items:center;gap:2px;padding:8px 2px 6px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#e8c77e}.dect b{font:500 11px "IBM Plex Mono",monospace;color:var(--mute)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:13px;margin-top:10px}
 .legend span{display:inline-flex;align-items:center;gap:7px}.legend svg{width:18px;height:18px}
 .list{margin:22px 0 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
@@ -125,7 +127,7 @@ aside.card{position:sticky;top:12px;background:var(--bg2);border:1px solid var(-
 </style></head><body>
 <div class="in">
 
-<div class="mh"><div><p class="k">STELLA MARIS · ARBITER STAR CHART</p><h1>별의 지도</h1></div><button type="button" class="cls" id="cls" aria-label="별의 지도 닫기">✕ 닫기</button></div>
+<div class="mh"><div><p class="k">STELLA MARIS · ARBITER STAR CHART</p><h1>별의 지도</h1><canvas class="cel" data-celesta="EVERY STAR HAS A NAME" data-size="13" aria-hidden="true"></canvas></div><button type="button" class="cls" id="cls" aria-label="별의 지도 닫기">✕ 닫기</button></div>
 <div class="tools">
  <div class="seg" role="group" aria-label="보는 방법"><button id="vUp" aria-pressed="true">올려다보기 · 개척민</button><button id="vDn" aria-pressed="false">비춰보기 · 해룡족</button></div>
  <div class="seg" role="group" aria-label="옛 그림"><button id="fgOn" aria-pressed="true">옛 그림</button><button id="fgOff" aria-pressed="false">끄기</button></div>
@@ -150,6 +152,7 @@ aside.card{position:sticky;top:12px;background:var(--bg2);border:1px solid var(-
    <span><svg viewBox="-9 -9 18 18"><circle r="6" fill="#fff4d2"/></svg>에오스의 눈</span>
    <span><svg viewBox="-9 -9 18 18"><rect x="-9" y="-5" width="18" height="10" rx="5" fill="#2b1b4c"/></svg>어둠의 띠</span>
   </div>
+  <details class="dec"><summary>셀레스타 문자 해독표</summary><p>별바다에서 쓰는 문자예요. 영문 한 글자가 한 글자로 바뀌어요 — 모음은 기둥 위에 별이 떠요.</p><div class="dect" id="decT"></div></details>
  </div>
  <aside class="card" id="card" aria-live="polite"></aside>
 </div>
@@ -370,6 +373,43 @@ document.getElementById('lbOn').onclick=()=>setL(true);
 const setFg=f=>{svg.classList.toggle('nofig',!f);document.getElementById('fgOn').setAttribute('aria-pressed',f);document.getElementById('fgOff').setAttribute('aria-pressed',!f)};document.getElementById('fgOn').onclick=()=>setFg(true);document.getElementById('fgOff').onclick=()=>setFg(false);document.getElementById('lbOff').onclick=()=>setL(false);
 const ro=new ResizeObserver(()=>apply());ro.observe(obs);
 render();apply();
+/*CELESTA-BEGIN*/
+// ---- 셀레스타 문자 · 물결 문자(확정) — 캔버스에 그리는 공용 코드. 영문 A–Z · 0–9를 한 글자씩 바꿔 씀
+// 모든 글자는 세로 기둥 하나 + 기둥에서 뻗는 가지(위왼 · 위오 · 아래왼 · 아래오, 빗금/수평). 모음은 기둥 위 별, O는 고리. 숫자는 바닥 줄 위 눈금.
+const CELESTA=(()=>{const SLOT={UL:{y:.65,ox:0},UR:{y:.65,ox:2},LL:{y:1.4,ox:0},LR:{y:1.4,ox:2}};
+ const br=(k,t)=>{const s=SLOT[k];return t==='d'?[[1,s.y],[s.ox,s.y<1?0:2]]:[[1,s.y],[s.ox,s.y]]};
+ const one=[];['UL','UR','LL','LR'].forEach(k=>['d','f'].forEach(t=>one.push([[k,t]])));
+ const two=[];const ks=['UL','UR','LL','LR'];for(let a=0;a<4;a++)for(let b=a+1;b<4;b++)for(const ta of ['d','f'])for(const tb of ['d','f'])two.push([[ks[a],ta],[ks[b],tb]]);
+ const combos=[...one,...two.filter((c,i)=>i%2===0),...two.filter((c,i)=>i%2===1)];const SK={};
+ 'BCDFGHJKLMNPQRSTVWXYZ'.split('').forEach((c,i)=>{SK[c]={br:combos[i]}});
+ SK.A={top:'dot'};SK.E={top:'dot',br:[['LL','d']]};SK.I={top:'dot',br:[['LR','d']]};SK.O={top:'ring'};SK.U={top:'dot',br:[['UL','f'],['UR','f']]};
+ SK['<']={raw:'02-12'};// 채움 글자(빈칸 기호) — 바닥의 짧은 물결 갈고리
+ Object.entries({'0':'02-22 d11','1':'02-22 02-01','2':'02-22 02-01 22-21','3':'02-22 02-01 12-11 22-21','4':'02-22 02-00','5':'02-22 02-00 22-21','6':'02-22 02-00 12-11 22-21','7':'02-22 02-00 22-20','8':'02-22 02-00 12-10 22-20','9':'02-22 02-00 12-11 22-20'}).forEach(([k,v])=>SK[k]={raw:v});
+ const P=(x,y,ox)=>[ox+4+x*8+(2-y)*1.6,8+y*14];
+ const parse=(ch,ox)=>{const g=SK[ch];if(!g)return [];if(g.raw)return g.raw.split(' ').map(t=>t[0]==='d'?{dot:P(+t[1],+t[2],ox)}:{pts:t.split('-').map(q=>P(+q[0],+q[1],ox))});
+  const out=[{pts:[P(1,0,ox),P(1,2,ox)]}];(g.br||[]).forEach(([k,t])=>out.push({pts:br(k,t).map(([x,y])=>P(x,y,ox))}));if(g.top==='dot')out.push({dot:P(1,-.45,ox)});if(g.top==='ring')out.push({ring:P(1,-.45,ox)});return out};
+ const CW=24,SP=14;
+ // 글자 너비(단위: 글자 높이 size 기준)
+ const width=(text,size)=>{let w=0;[...String(text).toUpperCase()].forEach(ch=>{w+=ch===' '?SP:SK[ch]?CW:0});return (w+6)*size/40};
+ // g: 캔버스, x/y: 글자 띠 왼쪽 위(별 · 고리 자리 포함), size: 글자 높이(px)
+ const draw=(g,text,x,y,size,color,align='left')=>{const s=size/40,w=width(text,size);const x0=align==='center'?x-w/2:align==='right'?x-w:x;
+  g.save();g.translate(x0,y+2*s);g.scale(s,s);g.strokeStyle=color;g.fillStyle=color;g.lineCap='round';g.lineJoin='round';const LW=Math.max(2.8,2.2/s),DR=Math.max(2.4,1.9/s);g.lineWidth=LW;let ox=0;
+  [...String(text).toUpperCase()].forEach(ch=>{if(ch===' '){ox+=SP;return}if(!SK[ch])return;parse(ch,ox).forEach(st=>{
+   if(st.ring){g.lineWidth=LW*.75;g.beginPath();g.arc(st.ring[0],st.ring[1],3,0,7);g.stroke();g.lineWidth=LW;return}
+   if(st.dot){g.beginPath();g.arc(st.dot[0],st.dot[1],DR,0,7);g.fill();return}
+   const p=st.pts;g.beginPath();g.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length-1;i++){const m=[(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2];g.quadraticCurveTo(p[i][0],p[i][1],m[0],m[1])}
+   const L=p[p.length-1];g.lineTo(L[0],L[1]);g.quadraticCurveTo(L[0]+2.5,L[1]-1,L[0]+3,L[1]-3.5);g.stroke()});ox+=CW});
+  g.restore();return w};
+ // 판독 줄처럼 정해진 폭을 채움(끝의 확인 숫자는 맨 끝에 둠)
+ const fill=(g,text,x,y,size,color,w)=>{const cw=CW*size/40,n=Math.floor((w-6*size/40)/cw);let t=String(text).toUpperCase();if(t.length<n){const m=t.match(/^(.*?)(\d*)$/);t=m[1]+'<'.repeat(n-t.length)+m[2]}return draw(g,t.slice(0,n),x,y,size,color)};
+ // 페이지 안 <canvas data-celesta="글" data-size="20"> 를 그 요소의 글자색으로 그림
+ const canvases=(root=document)=>{const dpr=Math.min(2,window.devicePixelRatio||1);root.querySelectorAll('canvas[data-celesta]').forEach(el=>{const t=el.dataset.celesta,sz=+el.dataset.size||20,w=width(t,sz),h=sz*46/40+4;el.width=Math.ceil(w*dpr);el.height=Math.ceil(h*dpr);el.style.width=w+'px';el.style.height=h+'px';const g=el.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);draw(g,t,0,0,sz,getComputedStyle(el).color)})};
+ // 해독표: A–Z · 0–9
+ const table=(el,size=24)=>{if(!el)return;el.innerHTML=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'].map(ch=>`<span class="cl"><canvas data-celesta="${ch}" data-size="${size}"></canvas><b>${ch}</b></span>`).join('');canvases(el)};
+ return {draw,width,fill,canvases,table}})();
+
+/*CELESTA-END*/
+try{document.fonts.ready.then(()=>{CELESTA.canvases(document);CELESTA.table(document.getElementById('decT'),22)})}catch(e){}
 // 사이트 「오늘의 별」에서 열릴 때: 그 별자리를 조준
 const aimJob=job=>{const it=IT.find(x=>x.job===job);if(it)pick(it.id,true)};
 {const h=decodeURIComponent(location.hash||'');if(h.startsWith('#aim='))setTimeout(()=>aimJob(h.slice(5)),450)}
