@@ -346,7 +346,7 @@ const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerr
 async function draw(nick,race,cls){
  const di0=DD.findIndex(d=>d[1]===cls);const KT=nick+race+cls+(di0>=0?DD[di0][2]:'')+'자리선택자등록여권솔레아 ·1027LV.0123456789';
  try{await Promise.all([['900 56px "Gothic A1"',KT],['800 44px "Gothic A1"',KT],['23px Galmuri9',KT+'이름종족클래스수호별자리발급소지자서명유형발급국여권번호'],['28px Galmuri9','CHOOSER PASSPORT · ARBITER LIGHTHOUSE'],['600 33px "IBM Plex Mono"','CKRSM0123456789'],['500 32px "IBM Plex Mono"','<ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'],['17px Galmuri11','ARBITER LIGHTHOUSE ★ 아비터 등대회 1027'],['22px Galmuri9','LV.1'],['26px Galmuri9',KT],['20px Galmuri9','기계 판독 영역'],['72px "Mrs Saint Delafield"',sigName(hash(nick+race+cls))]].map(([f,t])=>document.fonts.load(f,t)))}catch(e){}
- const W=1740,H=1097,P=63,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');const c=C(cls),gc=GRP[c[1]],rc=RACEC[race]||'63,127,224';
+ const W=1740,H=960,P=46,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');const c=C(cls),gc=GRP[c[1]],rc=RACEC[race]||'63,127,224';
  const T=(t,x,y,f,col,al)=>{g.font=f;g.fillStyle=col;g.textAlign=al||'left';g.textBaseline='alphabetic';g.fillText(t,x,y)};
  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
  rr(0,0,W,H,44);g.save();g.clip();
@@ -356,39 +356,39 @@ async function draw(nick,race,cls){
  g.strokeStyle='rgba(245,196,81,.22)';for(let k=0;k<5;k++){g.beginPath();for(let a=0;a<=360;a+=3){const r=(60+k*14+Math.sin(a*Math.PI/30)*6)*W/1000,t=a*Math.PI/180,X=.88*W+Math.cos(t)*r,Y=250/704*H+Math.sin(t)*r;a?g.lineTo(X,Y):g.moveTo(X,Y)}g.closePath();g.stroke()}
  gr=g.createLinearGradient(0,0,W,H*.9);gr.addColorStop(.38,'rgba(143,193,255,0)');gr.addColorStop(.46,'rgba(143,193,255,.18)');gr.addColorStop(.52,'rgba(245,196,81,.16)');gr.addColorStop(.6,'rgba(143,193,255,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
  // 머리
- LHP.forEach((row,y)=>[...row].forEach((ch,x)=>{if(LHC[ch]){g.fillStyle=LHC[ch];g.fillRect(P+x*9.4,42+y*9.4,9.6,9.6)}}));
- T('선택자 등록 여권',P+94+26,96,'900 56px "Gothic A1"','#1b2a4a');T('CHOOSER PASSPORT · ARBITER LIGHTHOUSE',P+94+28,132,'28px Galmuri9','#3d7bff');
+ LHP.forEach((row,y)=>[...row].forEach((ch,x)=>{if(LHC[ch]){g.fillStyle=LHC[ch];g.fillRect(P+x*10.4,34+y*10.4,10.6,10.6)}}));
+ T('선택자 등록 여권',P+130,98,'900 66px "Gothic A1"','#1b2a4a');T('CHOOSER PASSPORT · ARBITER LIGHTHOUSE',P+132,138,'31px Galmuri9','#3d7bff');
  const [l1,l2,no]=mrz(nick,race,cls);
- [['유형','C',W-P-470],['발급국','KRC',W-P-360],['여권 번호',no,W-P-215]].forEach(([a,b,x])=>{T(a,x,74,'23px Galmuri9','#5b6d92');T(b,x,114,'600 33px "IBM Plex Mono"','#1b2a4a')});
+ [['유형','C',W-P-500],['발급국','KRC',W-P-384],['여권 번호',no,W-P-232]].forEach(([a,b,x])=>{T(a,x,70,'26px Galmuri9','#5b6d92');T(b,x,114,'600 37px "IBM Plex Mono"','#1b2a4a')});
  // 몸통 영역
- const top=160,mz=H-124,cy=(top+mz)/2;
+ const top=150,mz=H-112,cy=(top+mz)/2;
  // 수호 별자리(정보 뒤)
  const di=DD.findIndex(d=>d[1]===cls);if(di>=0){const gm=geo(DD[di],di);const sz=W*.64,ox=W+.02*W-sz,oy=cy-sz/2,s=sz/200;g.save();g.globalAlpha=.3;g.strokeStyle=gc;g.lineWidth=7;g.setLineDash([22,16]);gm.ln.forEach(seq=>{g.beginPath();seq.forEach((j,n)=>{const [x,y]=gm.st[j];n?g.lineTo(ox+x*s,oy+y*s):g.moveTo(ox+x*s,oy+y*s)});g.stroke()});g.setLineDash([]);
   const ord=gm.st.map((p,j)=>[j,p[2]]).filter(([j])=>gm.keep[j]).sort((a,b)=>b[1]-a[1]);ord.forEach(([j],n)=>{const [x,y]=gm.st[j];g.fillStyle=n===0?'#f5c451':gc;g.beginPath();g.arc(ox+x*s,oy+y*s,n===0?22:13,0,7);g.fill()});g.restore()}
  // 문장
  const colW=(W-2*P)*.36,ex=P+colW/2;gr=g.createRadialGradient(ex,cy,0,ex,cy,colW*.46);gr.addColorStop(0,`rgba(${rc},.22)`);gr.addColorStop(.68,`rgba(${rc},0)`);g.fillStyle=gr;g.beginPath();g.arc(ex,cy,colW*.5,0,7);g.fill();
- const svg=EMB[cls];if(svg){const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const im=await loadImg(u);if(im){const es=colW*.9;g.drawImage(im,ex-es/2,cy-es/2*1.03,es,es*1.03)}URL.revokeObjectURL(u)}
- g.font='26px Galmuri9';const tw=g.measureText(c[1]).width+40;const by=cy+colW*.9/2*1.03+14;g.fillStyle=gc;rr(ex-tw/2,by,tw,40,20);g.fill();T(c[1],ex,by+29,'26px Galmuri9','#ffffff','center');
+ const svg=EMB[cls];if(svg){const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const im=await loadImg(u);if(im){const es=colW*.86;g.drawImage(im,ex-es/2,cy-es/2*1.03,es,es*1.03)}URL.revokeObjectURL(u)}
+ g.font='28px Galmuri9';const tw=g.measureText(c[1]).width+44;const by=cy+colW*.86/2*1.03+10;g.fillStyle=gc;rr(ex-tw/2,by,tw,44,22);g.fill();T(c[1],ex,by+32,'28px Galmuri9','#ffffff','center');
  // 정보
- const fx=P+colW+42,fw=W-P-fx,c2=fx+(fw+42)/2;
- const L=(ko,en,x,y)=>{T(ko,x,y,'28px Galmuri9','#3d7bff');g.font='28px Galmuri9';const w=g.measureText(ko).width;T(en,x+w+10,y,'28px Galmuri9','#9aaad0')};
- const r0=212;L('이름','NAME',fx,r0);let nf=112;g.font=`900 ${nf}px "Gothic A1"`;while(nf>60&&g.measureText(nick).width>fw-20){nf-=4;g.font=`900 ${nf}px "Gothic A1"`}T(nick,fx,r0+110,`900 ${nf}px "Gothic A1"`,'#1b2a4a');
- L('종족','RACE',fx,r0+196);T(race,fx,r0+262,'800 58px "Gothic A1"','#1b2a4a');
- L('클래스','CLASS',c2,r0+196);T(cls,c2,r0+262,'800 58px "Gothic A1"',gc);g.font='800 58px "Gothic A1"';const cw=g.measureText(cls).width;g.fillStyle='#fff3d6';rr(c2+cw+14,r0+224,86,34,17);g.fill();T('LV.1',c2+cw+57,r0+249,'22px Galmuri9','#1b2a4a','center');
- L('수호 별자리','GUARDIAN',fx,r0+352);T(di>=0?DD[di][2]+'자리':'—',fx,r0+418,'800 58px "Gothic A1"','#b8861a');
- L('발급','ISSUED',c2,r0+352);T('1027 · 솔레아',c2,r0+418,'800 58px "Gothic A1"','#1b2a4a');
- L('소지자 서명','SIGNATURE',fx,r0+508);sign(g,fx+6,r0+600,hash(nick+race+cls),96);g.fillStyle='#c6d6f2';g.fillRect(fx,r0+656,fw*.6,3);
+ const fx=P+colW+30,fw=W-P-fx,c2=fx+fw*.5;
+ const L=(ko,en,x,y)=>{T(ko,x,y,'30px Galmuri9','#3d7bff');g.font='30px Galmuri9';const w=g.measureText(ko).width;T(en,x+w+10,y,'30px Galmuri9','#9aaad0')};
+ const r0=262;L('이름','NAME',fx,r0);let nf=124;g.font=`900 ${nf}px "Gothic A1"`;while(nf>60&&g.measureText(nick).width>fw-20){nf-=4;g.font=`900 ${nf}px "Gothic A1"`}T(nick,fx,r0+112,`900 ${nf}px "Gothic A1"`,'#1b2a4a');
+ L('종족','RACE',fx,r0+180);T(race,fx,r0+244,'800 62px "Gothic A1"','#1b2a4a');
+ L('클래스','CLASS',c2,r0+180);T(cls,c2,r0+244,'800 62px "Gothic A1"',gc);g.font='800 62px "Gothic A1"';const cw=g.measureText(cls).width;g.fillStyle='#fff3d6';rr(c2+cw+16,r0+202,100,40,20);g.fill();T('LV.1',c2+cw+66,r0+231,'26px Galmuri9','#1b2a4a','center');
+ L('수호 별자리','GUARDIAN',fx,r0+318);T(di>=0?DD[di][2]+'자리':'—',fx,r0+382,'800 62px "Gothic A1"','#b8861a');
+ L('발급','ISSUED',c2,r0+318);T('1027 · 솔레아',c2,r0+382,'800 62px "Gothic A1"','#1b2a4a');
+ L('소지자 서명','SIGNATURE',fx,r0+448);sign(g,fx+6,r0+512,hash(nick+race+cls),84);g.fillStyle='#c6d6f2';g.fillRect(fx,r0+562,fw*.62,3);
  // 도장
- g.save();g.translate(W-52-113,mz-8-113);g.rotate(-14*Math.PI/180);g.globalAlpha=.9;const R=113;g.fillStyle='rgba(255,243,214,.55)';g.beginPath();g.arc(0,0,R*.93,0,7);g.fill();g.strokeStyle='#c99a2e';g.lineWidth=6;g.beginPath();g.arc(0,0,R*.93,0,7);g.stroke();g.lineWidth=2.4;g.beginPath();g.arc(0,0,R*.82,0,7);g.stroke();g.setLineDash([4,6]);g.beginPath();g.arc(0,0,R*.52,0,7);g.stroke();g.setLineDash([]);
+ g.save();g.translate(W-P-140,r0+480);g.rotate(-14*Math.PI/180);g.scale(.9,.9);g.globalAlpha=.9;const R=113;g.fillStyle='rgba(255,243,214,.55)';g.beginPath();g.arc(0,0,R*.93,0,7);g.fill();g.strokeStyle='#c99a2e';g.lineWidth=6;g.beginPath();g.arc(0,0,R*.93,0,7);g.stroke();g.lineWidth=2.4;g.beginPath();g.arc(0,0,R*.82,0,7);g.stroke();g.setLineDash([4,6]);g.beginPath();g.arc(0,0,R*.52,0,7);g.stroke();g.setLineDash([]);
  g.font='17px Galmuri11';g.fillStyle='#c99a2e';g.textAlign='center';const txt='ARBITER LIGHTHOUSE ★ 아비터 등대회 ★ 1027 ★ ';const tr=R*.68;let ang=-Math.PI;const tot=[...txt].reduce((s,ch)=>s+g.measureText(ch).width+2,0),sc=(2*Math.PI*tr)/tot;[...txt].forEach(ch=>{const w=(g.measureText(ch).width+2)*sc;ang+=w/2/tr;g.save();g.rotate(ang+Math.PI/2);g.fillText(ch,0,-tr);g.restore();ang+=w/2/tr});
  g.fillStyle='#e0b043';g.beginPath();g.moveTo(0,-41);g.lineTo(7,-9);g.lineTo(38,0);g.lineTo(7,9);g.lineTo(0,41);g.lineTo(-7,9);g.lineTo(-38,0);g.lineTo(-7,-9);g.closePath();g.fill();g.fillStyle='#fff';g.beginPath();g.arc(0,0,5,0,7);g.fill();g.restore();
  // 기계 판독 줄
  gr=g.createLinearGradient(0,mz,0,H);gr.addColorStop(0,'rgba(234,243,255,.96)');gr.addColorStop(1,'rgba(225,238,255,.96)');g.fillStyle=gr;g.fillRect(0,mz,W,H-mz);g.fillStyle='#d6e4fb';g.fillRect(0,mz,W,3);
  g.font='20px Galmuri9';const lw=g.measureText('기계 판독 영역').width+36;g.fillStyle='#fff';rr(P,mz-20,lw,38,19);g.fill();g.strokeStyle='#d6e4fb';g.lineWidth=2;g.stroke();T('기계 판독 영역',P+lw/2,mz+6,'20px Galmuri9','#5b6d92','center');
- [l1,l2].forEach((ln,i)=>{g.save();g.font='500 32px "IBM Plex Mono"';g.textAlign='left';const n=Math.floor((W-2*P+6)/(g.measureText('<').width+6));if(ln.length<n){const m=ln.match(/^(.*?)(\d*)$/);ln=m[1]+'<'.repeat(n-ln.length)+m[2]}if('letterSpacing' in g)g.letterSpacing='6px';g.fillStyle='#3a4f7a';g.fillText(ln,P,mz+(i?96:52));g.restore()});
+ [l1,l2].forEach((ln,i)=>{g.save();g.font='500 32px "IBM Plex Mono"';g.textAlign='left';const n=Math.floor((W-2*P+6)/(g.measureText('<').width+6));if(ln.length<n){const m=ln.match(/^(.*?)(\d*)$/);ln=m[1]+'<'.repeat(n-ln.length)+m[2]}if('letterSpacing' in g)g.letterSpacing='6px';g.fillStyle='#3a4f7a';g.fillText(ln,P,mz+(i?92:50));g.restore()});
  g.restore();g.strokeStyle='#c6dcff';g.lineWidth=3;rr(1.5,1.5,W-3,H-3,44);g.stroke();
- // 실제 신분증 카드 크기(85.6×54mm, 300dpi = 1012×638)로 줄여서 내보냄
- const out=document.createElement('canvas');out.width=1012;out.height=638;const og=out.getContext('2d');og.imageSmoothingEnabled=true;og.imageSmoothingQuality='high';og.drawImage(cv,0,0,1012,638);return out}
+ // 가로는 신분증 카드 폭(85.6mm, 300dpi = 1012px), 세로는 낮춘 카드(1012×558)로 줄여서 내보냄
+ const out=document.createElement('canvas');out.width=1012;out.height=558;const og=out.getContext('2d');og.imageSmoothingEnabled=true;og.imageSmoothingQuality='high';og.drawImage(cv,0,0,1012,558);return out}
 $('make').onclick=async()=>{const nick=$('fNick').value.trim()||'이름 없는 선택자',race=$('fRace').value,cls=$('fCls').value;cur=cls;
  $('make').disabled=true;$('make').textContent='발급 중…';const cv=await draw(nick,race,cls);const url=cv.toDataURL('image/png');
  $('card').innerHTML=`<img src="${url}" alt="${esc(nick)}의 선택자 등록 여권 — ${esc(race)} ${esc(cls)}">`;$('dlRow').hidden=false;$('make').disabled=false;$('make').textContent='다시 발급';
