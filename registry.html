@@ -2,7 +2,7 @@
 <title>선택자 등록소 · STELLA MARIS</title>
 <meta name="claude:search" content="스텔라 마리스 선택자 등록소. 밝은 앱 화면에서 적성 질문 열두 개에 답하면 어울리는 클래스를 추천하고, 닉네임과 종족을 넣으면 큰 클래스 문장과 등대회 도장, 기계 판독 줄이 있는 선택자 등록 여권 이미지를 발급한다. 성향 테스트, 캐릭터 카드 생성기.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;700;900&family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Do+Hyeon&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--navy:#1b2a4a;--blue:#3d7bff;--blue2:#8fc1ff;--sky:#eaf3ff;--line:#d6e4fb;--gold:#f5c451;--gold2:#fff3d6;--mute:#5b6d92}
 *{box-sizing:border-box;min-width:0}
@@ -141,6 +141,8 @@ select,input{width:100%;font:600 15.5px "Gothic A1",sans-serif;color:var(--navy)
 
 .gr .tg{background:var(--gc)}
 @media(max-width:440px){.top .srv{display:none}}
+.card.cert img{max-width:480px;margin-left:auto;margin-right:auto}
+@media(min-width:960px){.card.cert .ph{aspect-ratio:.76;max-width:480px;margin:0 auto}}
 </style></head><body>
 <div class="sky" id="sky" aria-hidden="true"></div>
 <div class="in">
@@ -186,8 +188,22 @@ select,input{width:100%;font:600 15.5px "Gothic A1",sans-serif;color:var(--navy)
   <div class="box"><h3><span class="pst"></span> 여섯 길드와의 궁합</h3><div id="gBars"></div><p class="second" id="gSecond"></p></div>
  </div>
  <div class="mix"><span class="pst"></span><div><b>꼭 이런 사람만 모이는 건 아니에요</b><p id="gMix"></p></div></div>
- <div class="btns"><button class="b g" id="gToForm">여권 발급하러 가기</button><button class="b w" id="gToCls">클래스 적성 검사</button><button class="b w" id="gAgain">길드 테스트 다시 하기</button></div>
+ <div class="btns"><button class="b g" id="gCert">증서 발급</button><button class="b w" id="gToForm">여권 발급하러 가기</button><button class="b w" id="gToCls">클래스 적성 검사</button><button class="b w" id="gAgain">길드 테스트 다시 하기</button></div>
  <p class="note">길드마다 분위기는 있지만, 누구나 어느 길드에든 들어갈 수 있어요. 결과는 재미로만 봐 주세요.</p>
+</div></div></section>
+<section class="step" id="s5"><div class="win"><div class="wh"><span><span class="pst"></span> 길드 증서 발급</span><span id="ccode"></span></div><div class="wb iss">
+ <div class="fcol"><div class="form">
+  <div><label for="cGuild">길드</label><select id="cGuild"></select></div>
+  <div><label for="cNick">닉네임</label><input id="cNick" maxlength="10" placeholder="예: 별바람" autocomplete="off"></div>
+  <div><label for="cRace">종족</label><select id="cRace"></select></div>
+  <div><label for="cCls">클래스</label><select id="cCls"></select></div>
+  <div id="cExW" hidden><label for="cExtra" id="cExL">소속</label><select id="cExtra"></select></div>
+ </div>
+ <div class="btns"><button class="b g" id="cMake">증서 발급</button><button class="b w" id="cBack">길드 결과로</button></div>
+ <p class="note">길드마다 다른 증서가 나와요. 길드원 누구나 받을 수 있어요.</p></div>
+ <div class="pcol"><div class="card cert" id="cCard"><div class="ph"><span><span class="pst"></span> 증서 미리보기<br>정보를 넣고 발급을 누르면 여기에 나와요</span></div></div>
+ <div class="btns" id="cDlRow" hidden><button class="b" id="cDl">이미지 저장</button></div>
+ <p class="note" id="cNote"></p></div>
 </div></div></section>
 </div>
 <script>{
@@ -371,4 +387,193 @@ $('make').onclick=async()=>{const nick=$('fNick').value.trim()||'이름 없는 �
  $('card').innerHTML=`<img src="${url}" alt="${esc(nick)}의 선택자 등록 여권 — ${esc(race)} ${esc(cls)}">`;$('dlRow').hidden=false;$('make').disabled=false;$('make').textContent='다시 발급';
  $('dl').onclick=()=>{try{const a=document.createElement('a');a.href=url;a.download=`선택자여권_${nick}.png`;document.body.appendChild(a);a.click();a.remove()}catch(e){}$('dlNote').textContent='저장이 안 되면 이미지를 길게 누르거나 오른쪽 클릭으로 저장하세요.'};
  $('card').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})};
+// ---- 길드 증서 (Figma 「3차 시안 · 길드 증서」 확정본을 캔버스로 옮김) — 760×1000
+const CERT={W:760,H:1000};
+const CX={
+ dawn:{t:'기사 입단 서임장',extra:['소속',['제1공격대','제2공격대','방송팀 별무리','보급대']]},
+ howl:{t:'길드원 군번줄'},
+ fox:{t:'모닥불 스탬프 회원 수첩'},
+ lantern:{t:'영수증 허가증'},
+ deep:{t:'대원 등록 수첩'},
+ moon:{t:'백스테이지 출입증',extra:['역할',['연주','무대','소품','관객석']]}};
+const cSvg=s=>{const u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));return loadImg(u).then(i=>{URL.revokeObjectURL(u);return i})};
+const cGem=(id,c)=>cSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="360" height="360" color="${c}"><style>.l1{fill:none;stroke:${c};stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.l2{fill:none;stroke:${c};stroke-width:1.1;stroke-opacity:.75;stroke-linecap:round;stroke-linejoin:round}.dot{stroke:${c};stroke-width:3;stroke-linecap:round}.rg circle,.rg path{fill:none;stroke:${c};stroke-width:1.2}</style>${GEM[id]||''}</svg>`);
+const cEmb=cls=>EMB[cls]?cSvg(EMB[cls]):Promise.resolve(null);
+let cs=1;const crnd=()=>(cs=(cs*16807)%2147483647)/2147483647;
+function ckit(g){
+ const T=(t,x,y,font,col,al='left',rot=0,ls=0)=>{g.save();g.translate(x,y);if(rot)g.rotate(rot*Math.PI/180);g.font=font;g.fillStyle=col;g.textAlign=al;g.textBaseline='top';if('letterSpacing' in g)g.letterSpacing=ls+'px';g.fillText(t,0,0);g.restore()};
+ const fit=(t,family,size,maxW,weight='')=>{let s=size;g.font=`${weight} ${s}px ${family}`;while(s>12&&g.measureText(t).width>maxW){s-=2;g.font=`${weight} ${s}px ${family}`}return `${weight} ${s}px ${family}`};
+ const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+ const lin=(x0,y0,x1,y1,st)=>{const gr=g.createLinearGradient(x0,y0,x1,y1);st.forEach(([p,c])=>gr.addColorStop(p,c));return gr};
+ const rad=(x,y,r,st)=>{const gr=g.createRadialGradient(x,y,0,x,y,r);st.forEach(([p,c])=>gr.addColorStop(p,c));return gr};
+ const grp=(x,y,deg,fn)=>{g.save();g.translate(x,y);g.rotate(deg*Math.PI/180);fn();g.restore()};
+ const shadow=(blur,oy,a,fn)=>{g.save();g.shadowColor=`rgba(0,0,0,${a})`;g.shadowBlur=blur;g.shadowOffsetY=oy;fn();g.restore()};
+ const star=(cx,cy,R,r,n,fill)=>{g.beginPath();for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,rr2=i%2?r:R;g.lineTo(cx+Math.cos(a)*rr2,cy+Math.sin(a)*rr2)}g.closePath();g.fillStyle=fill;g.fill()};
+ const flame=(x,y,s,on,col='#f28c38')=>{g.save();g.translate(x,y);g.scale(s/44,s/44);const p=new Path2D('M22 2C29 15 40 22 40 36a18 18 0 0 1-36 0c0-9 6-13 9-19 1 7 4 10 8 10-2-9 0-18 1-25z');if(on){g.fillStyle=col;g.fill(p);g.fillStyle='#ffd27a';g.fill(new Path2D('M22 26c4 6 8 9 8 15a8 8 0 0 1-16 0c0-4 3-7 4-10 1 3 2 4 4 4z'))}else{g.setLineDash([4,4]);g.strokeStyle=col;g.lineWidth=2.6;g.stroke(p);g.setLineDash([])}g.restore()};
+ const seal=(x,y,w,h,deg,l1,l2,col='#c83c32',z1=30,z2=15,font='"Nanum Gothic Coding"')=>grp(x+w/2,y+h/2,deg,()=>{g.strokeStyle=col;g.globalAlpha=.88;g.lineWidth=5;rr(-w/2,-h/2,w,h,6);g.stroke();T(l1,0,-h/2+h*.12,`700 ${z1}px ${font}`,col,'center');T(l2,0,h/2-h*.12-z2,`700 ${z2}px ${font}`,col,'center');g.globalAlpha=1});
+ return {T,fit,rr,lin,rad,grp,shadow,star,flame,seal}}
+function cBg(g,k,top,bot){g.fillStyle=k.lin(0,0,0,CERT.H,[[0,top],[1,bot]]);k.rr(0,0,CERT.W,CERT.H,28);g.fill()}
+// ===== 새벽기사단 · 기사 입단 서임장
+async function cDawn(g,d,k){const {T,fit,rr,lin,rad,grp,shadow,star}=k;const W=CERT.W;
+ g.fillStyle=lin(0,0,0,1000,[[0,'#141f45'],[.55,'#4a4f7a'],[1,'#f0c97a']]);g.fillRect(0,0,W,1000);
+ for(let i=0;i<22;i++){const a=(-90+(i-10.5)*8.5)*Math.PI/180,a2=a+.06;g.fillStyle=`rgba(255,243,196,${i%2?.07:.13})`;g.beginPath();g.moveTo(380,1060);g.lineTo(380+Math.cos(a)*1400,1060+Math.sin(a)*1400);g.lineTo(380+Math.cos(a2)*1400,1060+Math.sin(a2)*1400);g.fill()}
+ g.fillStyle=rad(380,990,480,[[0,'rgba(255,242,200,.9)'],[1,'rgba(255,242,200,0)']]);g.fillRect(0,600,W,400);
+ shadow(44,24,.35,()=>{g.fillStyle=lin(0,92,0,916,[[0,'#fdf6e3'],[.5,'#f8ebc9'],[1,'#efd9a6']]);g.fillRect(112,92,536,824)});
+ g.fillStyle=rad(380,504,480,[[.55,'rgba(255,255,255,0)'],[1,'rgba(138,100,32,.22)']]);g.fillRect(112,92,536,824);
+ const roll=y=>shadow(14,8,.3,()=>{g.fillStyle=lin(0,y,0,y+46,[[0,'#f3dfa8'],[.45,'#caa14f'],[.55,'#a77c2c'],[1,'#e8cc8a']]);rr(90,y,580,46,23);g.fill()});roll(70);roll(894);
+ g.strokeStyle='#c9962b';g.lineWidth=2.5;g.strokeRect(140,124,480,760);g.globalAlpha=.5;g.lineWidth=1;g.strokeRect(150,134,460,740);g.globalAlpha=1;
+ [[142,126,0],[618,126,90],[618,882,180],[142,882,270]].forEach(([x,y,r])=>grp(x,y,r,()=>{g.strokeStyle='#b8861a';g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.moveTo(4,62);g.lineTo(4,26);g.quadraticCurveTo(4,4,26,4);g.lineTo(62,4);g.moveTo(14,54);g.lineTo(14,30);g.quadraticCurveTo(14,14,30,14);g.lineTo(54,14);g.stroke();star(24,24,7,2.5,4,'#c9962b')}));
+ const gi=await cGem('dawn','#9a7424');if(gi)g.drawImage(gi,334,150,92,92);
+ g.fillStyle=lin(250,0,510,0,[[0,'#b8861a'],[.5,'#e9c46a'],[1,'#9a7424']]);T('DAWN KNIGHTS',380,246,'700 21px Cinzel',g.fillStyle,'center',0,4);
+ T('새벽기사단 서임장',380,282,'900 42px "Noto Serif KR"','#2a2208','center');
+ g.fillStyle='#c9962b';g.fillRect(232,346,118,1.5);g.fillRect(410,346,118,1.5);star(380,347,13,4.5,4,'#c9962b');
+ g.fillStyle='#8fae5a';[-1,1].forEach(sg=>{g.save();g.translate(380,0);g.scale(sg,1);g.strokeStyle='#7a9a48';g.lineWidth=3;g.beginPath();g.moveTo(-50,520);g.quadraticCurveTo(-105,450,-80,392);g.stroke();for(let i=0;i<7;i++){const t=i/6,x=-50-48*Math.sin(t*1.4)+(1-t)*-4,y=518-t*128;[[-9,0,-40+t*30],[8,-4,40-t*20]].forEach(([dx,dy,r])=>{g.save();g.translate(x+dx,y+dy);g.rotate(r*Math.PI/180);g.beginPath();g.ellipse(0,0,11,5,0,0,7);g.fill();g.restore()})}g.restore()});
+ const ce=await cEmb(d.cls);if(ce)shadow(12,6,.18,()=>g.drawImage(ce,323,374,114,114));
+ T('솔레아의 새벽빛 아래',380,540,'400 19px "Noto Serif KR"','#5a4818','center');
+ T(d.nick,380,568,fit(d.nick,'"Noto Serif KR"',76,440,'900'),'#1b2a4a','center');
+ T('위 선택자를 새벽기사단의 기사로 맞이한다.',380,674,'400 18px "Noto Serif KR"','#5a4818','center');
+ g.fillStyle='rgba(201,150,43,.7)';g.fillRect(190,712,380,1.2);g.fillRect(190,786,380,1.2);g.fillStyle='rgba(201,150,43,.5)';g.fillRect(380,712,1.2,74);g.fillStyle='rgba(201,150,43,.35)';g.fillRect(190,749,380,.8);
+ [['종족',d.race],['직업',d.cls+' · '+d.grp],['소속',d.extra||'제1공격대'],['가입','1027.11 · 솔레아']].forEach(([a,b],i)=>{const x=200+(i%2)*190,y=720+Math.floor(i/2)*37;T(a,x,y+3,'700 13px "Noto Serif KR"','#9a7424');T(b,x+40,y+1,fit(b,'"Noto Serif KR"',15,140,'700'),'#2a2208')});
+ T('Arsein',448,790,'42px "Nanum Pen Script"','#23355f','left',-5);g.fillStyle='#7a6430';g.fillRect(436,842,150,1.4);T('새벽기사단 단장',470,848,'400 12px "Noto Serif KR"','#7a6430');
+ T('No. DAWN-'+d.no,176,850,'400 12px Cinzel','#9a7424','left',0,2);
+ const rib=(x,rot,c1)=>grp(x,850,rot,()=>{g.fillStyle=lin(-18,0,18,0,[[0,'#7d1d25'],[.5,c1],[1,'#7d1d25']]);g.beginPath();g.moveTo(-18,0);g.lineTo(18,0);g.lineTo(18,168);g.lineTo(0,148);g.lineTo(-18,168);g.closePath();g.fill()});rib(357,8,'#c23a43');rib(405,-8,'#b8323a');
+ shadow(14,8,.35,()=>star(380,864,52,42.6,16,lin(330,814,430,914,[[0,'#fff0b0'],[.5,'#e1b54a'],[1,'#a77c2c']])));star(380,864,26,11.7,8,'#fff2c8')}
+// ===== 아이언하울 · 길드원 군번줄
+async function cHowl(g,d,k){const {T,fit,rr,lin,grp,shadow}=k;const W=CERT.W;
+ g.fillStyle=lin(0,0,0,1000,[[0,'#3a3f48'],[1,'#121418']]);g.fillRect(0,0,W,1000);
+ cs=3;for(let i=0;i<420;i++){g.fillStyle=crnd()<.5?`rgba(255,255,255,${.05+crnd()*.06})`:`rgba(0,0,0,${.05+crnd()*.06})`;g.fillRect(crnd()*W,crnd()*1000,1+crnd()*2,1+crnd()*2)}
+ grp(40,960,-90,()=>T('GRADIN FORTRESS · SECTOR 07',0,0,'64px "Black Han Sans"','rgba(255,255,255,.05)'));
+ g.fillStyle='rgba(229,72,77,.75)';[0,48,96].forEach(dd=>{g.beginPath();g.moveTo(440+dd,430+dd*.2);g.quadraticCurveTo(560+dd,650,660+dd,940-dd*.4);g.lineTo(672+dd,930-dd*.4);g.quadraticCurveTo(580+dd,650,452+dd,424+dd*.2);g.closePath();g.fill()});
+ const tags=[{x:340,y:200,r:-16,f:false},{x:150,y:240,r:7,f:true}];
+ const hole=t=>{const a=t.r*Math.PI/180;return [t.x+125*Math.cos(a)-38*Math.sin(a),t.y+125*Math.sin(a)+38*Math.cos(a)]};
+ const tag=async t=>{grp(t.x,t.y,t.r,()=>{shadow(32,18,.55,()=>{g.fillStyle=lin(0,0,250,400,[[0,'#f4f6f8'],[.35,'#c9ced5'],[.6,'#eef0f3'],[1,'#8d939c']]);rr(0,0,250,400,60);g.fill()});
+  g.save();rr(0,0,250,400,60);g.clip();for(let yy=6;yy<400;yy+=5){g.fillStyle=yy%10?'rgba(255,255,255,.18)':'rgba(90,96,105,.08)';g.fillRect(0,yy,250,1)}g.restore();
+  if(t.f){g.strokeStyle='#1c1d20';g.lineWidth=9;rr(-6,-6,262,412,66);g.stroke()}
+  g.strokeStyle='rgba(122,128,138,.55)';g.lineWidth=2;rr(16,16,218,368,46);g.stroke();g.fillStyle='#2a2d33';g.fillRect(-1,250,10,26);
+  g.fillStyle='#16181c';g.beginPath();g.arc(125,38,14,0,7);g.fill();g.strokeStyle='#9aa1ac';g.lineWidth=2;g.stroke()})};
+ // back tag
+ await tag(tags[0]);const gi=await cGem('howl','#5a6069');const ce=await cEmb(d.cls);
+ grp(tags[0].x,tags[0].y,tags[0].r,()=>{if(gi)g.drawImage(gi,64,96,122,122);if(ce){g.save();g.filter='grayscale(1)';g.globalAlpha=.45;g.drawImage(ce,82,236,86,86);g.restore()}T('발급 · BL00DFANG',125,334,'700 14px "Nanum Gothic Coding"','#4a4f57','center',0,2)});
+ await tag(tags[1]);
+ grp(tags[1].x,tags[1].y,tags[1].r,()=>{const E=(t,y,font)=>{T(t,125.8,y+1.6,font,'rgba(255,255,255,.75)','center');T(t,124.2,y-1,font,'rgba(0,0,0,.25)','center');T(t,125,y,font,'#474c54','center')};
+  E('IRON HOWL · 길드원',74,'700 17px "Nanum Gothic Coding"');E(d.nick,102,fit(d.nick,'"Black Han Sans"',56,200));E(`${d.race} / ${d.cls}`,178,fit(`${d.race} / ${d.cls}`,'"Nanum Gothic Coding"',21,200,'700'));E(`${d.grp} · LV.1`,210,'700 19px "Nanum Gothic Coding"');E('─────────',242,'700 14px "Nanum Gothic Coding"');E('소속 그라딘 본대',262,'700 19px "Nanum Gothic Coding"');E('가입 1027.11',294,'700 19px "Nanum Gothic Coding"');E('HOWL-'+d.no,340,'700 17px "Nanum Gothic Coding"')});
+ // ball chain
+ const chain=(x0,y0,[x1,y1],bend)=>{const N=34;for(let i=0;i<=N;i++){const t=i/N,x=x0+(x1-x0)*t+Math.sin(t*Math.PI)*bend,y=y0+(y1-y0)*t;const gr=g.createRadialGradient(x-1.5,y-1.5,0,x,y,5);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#7d838c');g.fillStyle=gr;g.beginPath();g.arc(x,y,4.6,0,7);g.fill()}};
+ chain(330,-10,hole(tags[0]),40);chain(200,-10,hole(tags[1]),-60)}
+// ===== 여우비 · 모닥불 스탬프 회원 수첩
+async function cFox(g,d,k){const {T,fit,rr,lin,rad,grp,shadow,flame}=k;const W=CERT.W;
+ g.fillStyle=lin(0,0,0,1000,[[0,'#8a5634'],[1,'#5a3420']]);g.fillRect(0,0,W,1000);
+ cs=13;for(let y=0;y<1000;y+=125){g.fillStyle='rgba(58,31,16,.5)';g.fillRect(0,y,W,2);for(let i=0;i<6;i++){g.fillStyle='rgba(192,138,90,.18)';g.fillRect(crnd()*700,y+10+crnd()*100,60+crnd()*200,1.2)}}
+ g.fillStyle=rad(150,910,450,[[0,'rgba(255,177,92,.55)'],[1,'rgba(255,177,92,0)']]);g.fillRect(0,500,W,500);
+ const gi=await cGem('fox','#d9601e');const ce=await cEmb(d.cls);
+ grp(40,230,-2,()=>{shadow(34,20,.5,()=>{g.fillStyle=lin(0,-12,0,512,[[0,'#c9692a'],[1,'#9a4a1a']]);rr(-14,-12,708,524,18);g.fill()});
+  g.fillStyle='rgba(255,217,168,.45)';for(let x=0;x<708;x+=12){g.fillRect(-14+x,-6,6,1.6);g.fillRect(-14+x,506,6,1.6)}
+  g.fillStyle=lin(0,0,340,0,[[0,'#fffaf0'],[.9,'#fff4e2'],[1,'#ecdcc0']]);rr(0,0,340,500,8);g.fill();g.fillStyle=lin(340,0,680,0,[[0,'#ecdcc0'],[.1,'#fff4e2'],[1,'#fffaf0']]);rr(340,0,340,500,8);g.fill();
+  g.fillStyle=lin(334,0,346,0,[[0,'rgba(0,0,0,0)'],[.5,'rgba(0,0,0,.12)'],[1,'rgba(0,0,0,0)']]);g.fillRect(334,0,12,500);
+  g.fillStyle='rgba(242,201,160,.6)';for(let y=60;y<480;y+=34)g.fillRect(24,y,292,1);
+  if(gi)g.drawImage(gi,24,22,64,64);T('여우비',96,26,'700 30px Gaegu','#c5571d');T('모닥불 회원 수첩',98,62,'700 18px Gaegu','#8a4a1c');
+  const lab=(a,b,y,font,col='#4a2a10')=>{T(a,28,y,'700 14px Gaegu','#b0703a');T(b,96,y-10,font,col)};
+  lab('이름',d.nick,114,fit(d.nick,'"Nanum Pen Script"',40,130));lab('종족',d.race,160,'30px "Nanum Pen Script"');lab('클래스',d.cls,196,'30px "Nanum Pen Script"','#2e9e7a');lab('가입','1027.11 · 포레타',232,'26px "Nanum Pen Script"');lab('번호','FOX-'+d.no,272,'700 16px "Nanum Gothic Coding"');
+  T(`환영해요, ${d.nick}!`,28,322,fit(`환영해요, ${d.nick}!`,'"Nanum Pen Script"',26,290),'#c5571d');T('금요일 밤마다 같이 놀아요 :)',28,353,'26px "Nanum Pen Script"','#c5571d');
+  T('단비네스튜',170,410,'34px "Nanum Pen Script"','#4a2a10','left',-4);g.fillStyle='rgba(138,74,28,.6)';g.fillRect(160,450,150,1.4);T('여우비 길드마스터',182,454,'400 13px Gaegu','#8a4a1c');
+  grp(284,172,8,()=>{shadow(10,6,.25,()=>{g.fillStyle='#fff';rr(-54,-54,108,108,24);g.fill()});g.fillStyle=lin(0,-47,0,47,[[0,'#eafaf3'],[1,'#cdeee0']]);rr(-47,-47,94,94,18);g.fill();if(ce)g.drawImage(ce,-44,-44,88,88)});
+  T('모닥불 출석 도장',368,24,'700 22px Gaegu','#8a4a1c');T('금요일 밤 모닥불에 올 때마다 하나씩!',370,56,'400 14px Gaegu','#b0703a');
+  for(let i=0;i<12;i++){const c=i%4,r=Math.floor(i/4),x=368+c*76,y=96+r*104;g.setLineDash([4,4]);g.strokeStyle='#f2c9a0';g.lineWidth=1.5;rr(x-6,y-6,60,88,10);g.stroke();g.setLineDash([]);flame(x+2,y+2,44,i===0);T(i===0?'첫 모닥불':String(i+1),x+(i===0?-2:18),y+60,i===0?'18px "Nanum Pen Script"':'400 14px Gaegu',i===0?'#c5571d':'#d0a070')}
+  g.fillStyle='#fff0d8';rr(368,412,286,62,10);g.fill();g.strokeStyle='rgba(242,140,56,.6)';g.lineWidth=1.5;g.stroke();T('12개 모으면',384,420,'700 16px Gaegu','#8a4a1c');T('단비 스튜 한 그릇 무료!',384,442,'700 20px Gaegu','#c5571d')});
+ g.fillStyle='#3d7bff';g.beginPath();g.moveTo(640,728);g.lineTo(664,728);g.lineTo(664,890);g.lineTo(652,876);g.lineTo(640,890);g.closePath();g.fill();
+ grp(686,230,-2,()=>{g.fillStyle=lin(0,0,22,0,[[0,'#2b2b2b'],[1,'#111']]);rr(0,0,22,500,10);g.fill()});
+ cs=7;g.fillStyle='rgba(255,255,255,.16)';for(let i=0;i<22;i++)grp(crnd()*W,crnd()*1000,-14,()=>g.fillRect(0,0,2,14+crnd()*10))}
+// ===== 등불상회 · 영수증 허가증
+async function cLantern(g,d,k){const {T,fit,rr,lin,rad,grp,shadow,seal}=k;const W=CERT.W;
+ g.fillStyle=lin(0,0,0,1000,[[0,'#0f3b39'],[1,'#061918']]);g.fillRect(0,0,W,1000);
+ [[90,120,'255,207,107'],[680,170,'255,178,90'],[140,820,'255,217,138'],[660,860,'255,207,107']].forEach(([x,y,c])=>{g.fillStyle=rad(x,y,210,[[0,`rgba(${c},.45)`],[1,`rgba(${c},0)`]]);g.fillRect(x-210,y-210,420,420)});
+ const lan=(x,y)=>{g.save();g.translate(x,y);g.shadowColor='rgba(255,180,80,.8)';g.shadowBlur=30;g.strokeStyle='#2a1a0a';g.lineWidth=2;g.beginPath();g.moveTo(35,0);g.lineTo(35,34);g.stroke();g.fillStyle='#3a2510';g.fillRect(22,32,26,8);g.fillStyle='#ffb648';g.beginPath();g.moveTo(10,52);g.quadraticCurveTo(35,32,60,52);g.lineTo(60,102);g.quadraticCurveTo(35,122,10,102);g.closePath();g.fill();g.shadowBlur=0;g.strokeStyle='#d9822b';[70,86].forEach(yy=>{g.beginPath();g.moveTo(10,yy);g.quadraticCurveTo(35,yy+(yy===70?-8:8),60,yy);g.stroke()});g.fillStyle='#3a2510';g.fillRect(22,110,26,8);g.restore()};[[40,0],[640,-20],[700,40]].forEach(([x,y])=>lan(x,y));
+ const RW=420,RH=900;const gi=await cGem('lantern','#1f8a85');const ce=await cEmb(d.cls);const INK='#2b3f3d';
+ grp(170,50,-1.5,()=>{shadow(30,20,.45,()=>{g.fillStyle=lin(0,0,RW,0,[[0,'#f3f1ea'],[.08,'#fffefa'],[.92,'#fffefa'],[1,'#ecebe3']]);g.beginPath();for(let i=0;i<=RW/14;i++)g.lineTo(i*14,i%2?10:0);for(let i=0;i<=RW/14;i++)g.lineTo(RW-i*14,RH-(i%2?10:0));g.closePath();g.fill()});
+  const M=(t,y,o={})=>{const font=`${o.b?700:400} ${o.z||16}px "Nanum Gothic Coding"`;T(t,o.cx?RW/2:o.r?RW-30:(o.x??30),y,font,o.c||INK,o.cx?'center':o.r?'right':'left')};
+  if(gi)g.drawImage(gi,RW/2-36,26,72,72);M('등 불 상 회',106,{b:1,z:34,cx:1});M('LANTERN GUILD',148,{z:14,cx:1,c:'#2ba6a0'});M('마레스 별어항 3번 부두 · 길드번호 LT-0300',170,{z:12,cx:1});
+  const dl=(y,ch='-')=>M((ch+' ').repeat(25),y,{c:'#8fb3ae',z:14});dl(196);M('[ 상인 허가증 · MERCHANT LICENSE ]',214,{b:1,z:15,cx:1});M('발행 1027-11  창구 #2',238,{z:13,cx:1});dl(262);
+  M('품목',282,{b:1,z:14});M('수량',282,{b:1,z:14,x:250});M('금액',282,{b:1,z:14,r:1});
+  [['상인 허가증','1'],['견습 상인 배지','1'],['시세표 구독(1주)','1']].forEach(([a,b],i)=>{const y=310+i*26;M(a,y,{z:15});M(b,y,{z:15,x:262});M('0 별전',y,{z:15,r:1})});
+  dl(392,'=');M('합계',414,{b:1,z:20});M('0 별전',414,{b:1,z:20,r:1});
+  g.setLineDash([5,4]);g.strokeStyle='rgba(43,63,61,.7)';g.lineWidth=1.5;g.strokeRect(30,456,RW-60,150);g.setLineDash([]);
+  T('허가 상인',44,466,'700 13px "Nanum Gothic Coding"','#2ba6a0');T(d.nick,44,488,fit(d.nick,'"Nanum Gothic Coding"',38,200,'700'),INK);
+  [['종족',d.race],['직업',d.cls+' · '+d.grp],['등급','1등급 · 새내기']].forEach(([a,b],i)=>{T(a,44,542+i*20,'400 14px "Nanum Gothic Coding"',INK);T(b,100,542+i*20,'700 14px "Nanum Gothic Coding"',INK)});
+  if(ce){g.save();g.filter='grayscale(1)';g.globalAlpha=.75;g.drawImage(ce,RW-146,470,110,110);g.restore()}
+  cs=99;g.fillStyle='#fffefa';g.fillRect(30,630,96,96);g.fillStyle=INK;const u=96/21;for(let i=0;i<21;i++)for(let j=0;j<21;j++){const fin=(a,b)=>i>=a&&i<a+7&&j>=b&&j<b+7;let on=crnd()<.5;if(fin(0,0)||fin(14,0)||fin(0,14)){const a=i<7?i:i-14,b=j<7?j:j-14;on=a===0||a===6||b===0||b===6||(a>=2&&a<=4&&b>=2&&b<=4)}if(on)g.fillRect(30+i*u,630+j*u,u+.3,u+.3)}
+  M('스캔하면 오늘의',650,{z:13,x:140});M('별어항 시세표',670,{z:13,x:140});M('LT-'+d.no,700,{b:1,z:15,x:140});
+  cs=29;let bx=40;while(bx<RW-40){const w=crnd()<.4?5:2.5;g.fillStyle=INK;g.fillRect(bx,744,w,58);bx+=w+2.5+crnd()*4}
+  M('영수증을 잃어버려도 허가는 유효합니다',822,{z:12,cx:1,c:'#2ba6a0'});M('* 또 오세요 *',846,{b:1,z:14,cx:1});
+  seal(300,620,100,100,-10,'허가','등불상회','#c83c32',32,15)})}
+// ===== 심해탐사대 · 대원 등록 수첩
+async function cDeep(g,d,k){const {T,fit,rr,lin,rad,grp,shadow,seal}=k;const W=CERT.W;
+ g.fillStyle=lin(0,0,0,1000,[[0,'#2a3440'],[1,'#121820']]);g.fillRect(0,0,W,1000);
+ g.globalAlpha=.55;for(let x=20;x<W;x+=40){g.fillStyle='#56626e';g.fillRect(x-2.5,0,5,1000);g.fillStyle='rgba(125,138,150,.6)';g.fillRect(x-.75,0,1.5,1000)}for(let y=20;y<1000;y+=40){g.fillStyle='#56626e';g.fillRect(0,y-2.5,W,5);g.fillStyle='rgba(125,138,150,.6)';g.fillRect(0,y-.75,W,1.5)}g.globalAlpha=1;
+ g.fillStyle=rad(390,850,350,[[0,'rgba(127,200,255,.12)'],[1,'rgba(127,200,255,0)']]);g.fillRect(0,500,W,500);g.fillStyle=rad(350,240,450,[[0,'rgba(191,224,255,.14)'],[1,'rgba(191,224,255,0)']]);g.fillRect(0,0,W,700);
+ T('DEEP DIVERS',380,110,'700 30px Cinzel','rgba(191,224,255,.9)','center',0,9);T('심해탐사대 대원 수첩',380,154,'700 18px "Noto Serif KR"','rgba(191,224,255,.8)','center');
+ const BW=680,BH=470,ink='#0b1e4a';const gi=await cGem('deep',ink);const ce=await cEmb(d.cls);
+ grp(40,250,-2,()=>{shadow(36,22,.6,()=>{g.fillStyle=lin(0,-14,0,BH+14,[[0,'#14305e'],[1,'#0a1a3a']]);rr(-16,-14,BW+32,BH+28,16);g.fill()});
+  g.fillStyle='rgba(127,200,255,.35)';for(let x=0;x<BW+32;x+=14)g.fillRect(-16+x,BH+6,8,1.4);
+  g.fillStyle=lin(0,0,BW/2,0,[[0,'#f8fbfd'],[.92,'#f4f8fb'],[1,'#e3ecf3']]);rr(0,0,BW/2,BH,6);g.fill();g.fillStyle=lin(BW/2,0,BW,0,[[0,'#e3ecf3'],[.08,'#f4f8fb'],[1,'#f8fbfd']]);rr(BW/2,0,BW/2,BH,6);g.fill();
+  g.strokeStyle='rgba(62,100,200,.07)';g.lineWidth=1.5;for(let p=0;p<2;p++)for(let kk=0;kk<9;kk++){g.beginPath();for(let x=0;x<=BW/2;x+=6){const y=40+kk*48+Math.sin(x/BW*4*Math.PI)*-7;x?g.lineTo(p*BW/2+x,y):g.moveTo(p*BW/2+x,y)}g.stroke()}
+  g.fillStyle=lin(BW/2-6,0,BW/2+6,0,[[0,'rgba(0,0,0,0)'],[.5,'rgba(0,0,0,.14)'],[1,'rgba(0,0,0,0)']]);g.fillRect(BW/2-6,0,12,BH);
+  if(gi)g.drawImage(gi,18,16,40,40);T('심해탐사대 대원 등록증',64,16,'900 19px "Noto Serif KR"',ink);T('DEEP DIVERS · MEMBER REGISTRATION',65,42,'500 9.5px "IBM Plex Mono"','#3e64c8','left',0,1);g.fillStyle='rgba(11,30,74,.4)';g.fillRect(18,64,BW/2-36,1.4);
+  g.fillStyle=lin(0,80,0,212,[[0,'#cfe6fb'],[1,'#eef6ff']]);rr(18,80,108,132,6);g.fill();g.strokeStyle='rgba(11,30,74,.35)';g.lineWidth=1;g.stroke();if(ce)g.drawImage(ce,22,92,100,100);
+  const fld=(a,en,v,x,y,font,col=ink)=>{T(`${a} ${en}`,x,y,'400 9px "Nanum Gothic Coding"','#5a6f96');T(v,x,y+12,font,col)};
+  fld('성명','NAME',d.nick,140,80,fit(d.nick,'"Do Hyeon"',30,180));fld('종족','RACE',d.race,140,128,'17px "Do Hyeon"');fld('클래스','CLASS',d.cls+' · '+d.grp,230,128,'17px "Do Hyeon"','#1f6f52');
+  fld('대원 번호','NO.','DEEP-'+d.no,140,170,'500 13px "IBM Plex Mono"');fld('가입','JOINED','1027.11',18,222,'17px "Do Hyeon"');fld('배정','POST','에코 전초기지',130,222,'17px "Do Hyeon"');fld('허가 수심','DEPTH','−320 m',250,222,'17px "Do Hyeon"','#c83c32');
+  seal(226,270,74,74,-9,'인가','심해탐사대','#c83c32',24,11);
+  T('수심',40,272,'34px "Nanum Pen Script"','#1f4fb8','left',-5);g.fillStyle='rgba(11,30,74,.5)';g.fillRect(18,312,150,1.2);T('탐사대장 서명 · SIGNATURE',18,318,'400 9px "Nanum Gothic Coding"','#5a6f96');
+  g.fillStyle='#e6eef6';g.fillRect(0,BH-80,BW/2,80);
+  const l1=pad('D<KRC'+(rom(d.nick)||'DIVER')+'<<'+rom(d.race)+'<'+rom(d.cls),30),l2=pad('DEEP'+d.no+'<KRC102711<<320',29)+cd('DEEP'+d.no);
+  [l1,l2].forEach((ln,i)=>{g.save();g.font='500 15px "IBM Plex Mono"';const w=g.measureText(ln).width;g.translate(14,BH-68+i*26);g.scale((BW/2-28)/w,1);g.fillStyle='#22345c';g.textBaseline='top';g.fillText(ln,0,0);g.restore()});
+  const RX=BW/2+20;T('잠수 인가 기록',RX,16,'900 19px "Noto Serif KR"',ink);T('DIVE AUTHORIZATION',RX+1,42,'500 9.5px "IBM Plex Mono"','#3e64c8','left',0,1);g.fillStyle='rgba(11,30,74,.4)';g.fillRect(RX,64,BW/2-40,1.4);
+  [['−40 m','포레타 산호숲',1,'#2e9e7a'],['−320 m','그라딘 철갑 요새',1,'#1f4fb8'],['−1000 m','길드 랭킹 해역',0],['−2000 m','에코 해구 바닥',0]].forEach(([dp,pl,on,col],i)=>{const x=RX+(i%2)*150,y=82+Math.floor(i/2)*150;g.setLineDash([5,4]);g.strokeStyle='rgba(11,30,74,.3)';g.lineWidth=1.5;rr(x,y,136,132,8);g.stroke();g.setLineDash([]);
+   T(dp,x+10,y+8,'22px "Do Hyeon"',on?ink:'#9aa8c0');T(pl,x+10,y+36,'400 10px "Nanum Gothic Coding"',on?'#5a6f96':'#aab6c8');
+   if(on)grp(x+68,y+87,i%2?6:-7,()=>{g.strokeStyle=col;g.globalAlpha=.88;g.lineWidth=3.5;rr(-52,-29,104,58,6);g.stroke();T('인가',0,-24,'22px "Do Hyeon"',col,'center');T('1027.11',0,6,'500 10px "IBM Plex Mono"',col,'center');g.globalAlpha=1});else T('미인가',x+68,y+82,'16px "Do Hyeon"','#b8c3d4','center')});
+  T('이 수첩은 방수 처리되어 있습니다. 잠수 전에 반드시 지니세요.',RX,BH-40,'400 9.5px "Nanum Gothic Coding"','#5a6f96');
+  cs=83;for(let i=0;i<13;i++){const x=crnd()*BW,y=crnd()*BH,s=5+crnd()*12;g.fillStyle=rad(x,y,s/2,[[0,'rgba(255,255,255,.55)'],[.6,'rgba(230,245,255,.15)'],[1,'rgba(153,204,255,.45)']]);g.beginPath();g.ellipse(x,y,s/2,s*.55,0,0,7);g.fill()}});
+ grp(700,236,-2,()=>{g.fillStyle=lin(0,0,20,0,[[0,'#1c2530'],[1,'#0b1016']]);rr(0,0,20,500,10);g.fill()});
+ g.fillStyle='#f5c451';g.beginPath();g.moveTo(640,728);g.lineTo(670,728);g.lineTo(670,880);g.lineTo(655,866);g.lineTo(640,880);g.closePath();g.fill()}
+// ===== 달빛악단 · 백스테이지 출입증
+async function cMoon(g,d,k){const {T,fit,rr,lin,grp,shadow,star}=k;const W=CERT.W;
+ g.fillStyle=lin(0,0,0,1000,[[0,'#2a1548'],[1,'#0b0616']]);g.fillRect(0,0,W,1000);
+ cs=23;for(let i=0;i<60;i++){const z=1.5+crnd()*3.5;star(crnd()*W,crnd()*1000,z,z*.3,4,`rgba(231,214,255,${.25+crnd()*.5})`)}
+ g.fillStyle='rgba(217,196,255,.06)';g.beginPath();g.moveTo(300,0);g.lineTo(460,0);g.lineTo(760,1000);g.lineTo(0,1000);g.closePath();g.fill();
+ g.lineCap='butt';g.lineWidth=34;g.strokeStyle='#6a3fb0';g.beginPath();g.moveTo(210,-20);g.lineTo(340,250);g.stroke();g.strokeStyle='#5a32a0';g.beginPath();g.moveTo(550,-20);g.lineTo(420,250);g.stroke();
+ for(let i=0;i<5;i++){grp(222+i*25,10+i*52,64,()=>T('MOONLIGHT ✦',0,0,'700 10px Cinzel','rgba(231,214,255,.8)'));grp(538-i*25,10+i*52,-64+180,()=>T('✦ MOONLIGHT',0,0,'700 10px Cinzel','rgba(231,214,255,.8)'))}
+ const mg=lin(350,0,410,0,[[0,'#8d939c'],[.5,'#f4f6f8'],[1,'#8d939c']]);g.fillStyle=mg;rr(360,240,40,30,6);g.fill();g.fillRect(376,270,8,18);g.strokeStyle=mg;g.lineWidth=5;rr(368,284,24,24,4);g.stroke();
+ const gi=await cGem('moon','#fff6e0');const ce=await cEmb(d.cls);
+ grp(190,300,-3,()=>{shadow(40,22,.55,()=>{g.fillStyle='#fbf8ff';rr(0,0,380,580,22);g.fill()});g.save();rr(0,0,380,580,22);g.clip();
+  g.fillStyle=lin(0,0,380,0,[[0,'#4a2a86'],[1,'#9b6bd6']]);g.fillRect(0,0,380,150);g.fillStyle='#2a1548';rr(150,18,80,14,7);g.fill();
+  if(gi)g.drawImage(gi,24,48,64,64);T('MOONLIGHT ENSEMBLE',98,54,'700 15px Cinzel','#fff6e0','left',0,1.5);T('달빛악단 · BACKSTAGE PASS',98,78,'700 17px "Gowun Batang"','#fff6e0');
+  g.fillStyle='#f5c451';rr(98,108,96,26,13);g.fill();T('MEMBER',146,114,'700 12px Cinzel','#2a1548','center',0,1.5);
+  g.fillStyle=lin(0,176,0,336,[[0,'#e9dcff'],[1,'#fff1d6']]);rr(24,176,140,160,16);g.fill();if(ce)g.drawImage(ce,30,192,128,128);
+  T(d.nick,182,176,fit(d.nick,'"Gowun Batang"',44,176,'700'),'#2c1850');T(`${d.race} · ${d.cls}`,184,236,fit(`${d.race} · ${d.cls}`,'"Gowun Batang"',18,176,'700'),'#3fb68b');
+  T('가입',184,274,'700 12px "Gothic A1"','#8a6fb8');T('1027.11 · 솔레아 광장',220,273,'900 14px "Gothic A1"','#2c1850');T('번호',184,298,'700 12px "Gothic A1"','#8a6fb8');T('MOON-'+d.no,220,297,'500 13px "IBM Plex Mono"','#2c1850');
+  T('역할 (자유롭게 골라요)',24,356,'700 12px "Gothic A1"','#8a6fb8');
+  let x=24;['연주','무대','소품','관객석'].forEach(r=>{const on=r===(d.extra||'관객석');const tw=r.length*15+30;g.fillStyle=on?'#9b6bd6':'#fff';rr(x,378,tw,34,17);g.fill();g.strokeStyle='#9b6bd6';g.lineWidth=1.6;g.stroke();T(r,x+tw/2,386,'700 14px "Gothic A1"',on?'#fff':'#6a4f94','center');x+=tw+8});
+  g.fillStyle=lin(314,372,360,418,[[0,'#ffd1f0'],[.25,'#c8f0ff'],[.5,'#fff5b8'],[.75,'#d6c8ff'],[1,'#ffd1f0']]);g.globalAlpha=.85;rr(314,372,46,46,10);g.fill();g.globalAlpha=1;star(337,395,10,3,4,'#fff');
+  g.fillStyle='#d8c8f0';g.fillRect(24,430,332,1);T('세레나데',30,440,'36px "Nanum Pen Script"','#2c1850','left',-4);g.fillStyle='#8a6fb8';g.fillRect(24,486,150,1.3);T('달빛악단 단장',24,492,'700 11px "Gothic A1"','#8a6fb8');
+  cs=61;let bx=200;g.fillStyle='#2c1850';while(bx<356){const w=crnd()<.4?4:2;g.fillRect(bx,448,w,44);bx+=w+2+crnd()*3}
+  g.fillStyle=lin(0,0,380,0,[[0,'#4a2a86'],[1,'#9b6bd6']]);g.fillRect(0,530,380,50);T('보름 정기 공연 · 무대 뒤 출입 가능',190,546,'700 14px "Gowun Batang"','#fff6e0','center');
+  g.fillStyle=lin(0,0,380,580,[[0,'rgba(255,255,255,.22)'],[.35,'rgba(255,255,255,0)'],[.65,'rgba(255,255,255,0)'],[1,'rgba(255,255,255,.12)']]);g.fillRect(0,0,380,580);g.restore()})}
+const CERT_FN={dawn:cDawn,howl:cHowl,fox:cFox,lantern:cLantern,deep:cDeep,moon:cMoon};
+async function drawCert(d){
+ try{await Promise.all(['900 40px "Noto Serif KR"','400 18px "Noto Serif KR"','700 18px "Noto Serif KR"','40px "Nanum Pen Script"','40px "Black Han Sans"','700 16px "Nanum Gothic Coding"','400 16px "Nanum Gothic Coding"','700 20px Gaegu','400 14px Gaegu','700 20px "Gowun Batang"','20px "Do Hyeon"','700 20px Cinzel','400 12px Cinzel','500 13px "IBM Plex Mono"','900 14px "Gothic A1"'].map(f=>document.fonts.load(f,'가A')))}catch(e){}
+ const cv=document.createElement('canvas');cv.width=CERT.W;cv.height=CERT.H;const g=cv.getContext('2d');const k=ckit(g);
+ g.save();k.rr(0,0,CERT.W,CERT.H,28);g.clip();await CERT_FN[d.guild](g,d,k);g.restore();return cv}
+
+const CPH=$('cCard').innerHTML;
+function certEx(){const x=CX[$('cGuild').value].extra;$('cExW').hidden=!x;if(x){$('cExL').textContent=x[0];$('cExtra').innerHTML=x[1].map(v=>`<option>${v}</option>`).join('')}}
+function certOpen(){$('cGuild').innerHTML=GU.map(g=>`<option value="${g.id}"${g.id===gcur?' selected':''}>${esc(g.n)} · ${CX[g.id].t}</option>`).join('');
+ $('cRace').innerHTML=RACES.map(r=>`<option${r[0]===$('fRace').value?' selected':''}>${r[0]}</option>`).join('');$('cCls').innerHTML=opts(cur||$('fCls').value||CLS[0][0]);
+ if(!$('cNick').value)$('cNick').value=$('fNick').value;certEx();$('cCard').innerHTML=CPH;$('cDlRow').hidden=true;$('cNote').textContent='';$('ccode').textContent='';show(5)}
+$('gCert').onclick=certOpen;$('cGuild').onchange=()=>{certEx()};$('cBack').onclick=()=>{if(gdone){grender();show(4)}else show(0)};
+$('cMake').onclick=async()=>{const nick=$('cNick').value.trim()||'이름 없는 선택자',race=$('cRace').value,cls=$('cCls').value,guild=$('cGuild').value;const gu=GU.find(g=>g.id===guild);
+ const d={guild,nick,race,cls,grp:C(cls)[1],extra:$('cExW').hidden?'':$('cExtra').value,no:mrz(nick,race,cls)[2].slice(2)};
+ $('cMake').disabled=true;$('cMake').textContent='발급 중…';let url;try{const cv=await drawCert(d);url=cv.toDataURL('image/png')}catch(e){$('cMake').disabled=false;$('cMake').textContent='증서 발급';$('cNote').textContent='그리는 중에 문제가 생겼어요. 다시 눌러 주세요.';return}
+ $('cCard').innerHTML=`<img src="${url}" alt="${esc(nick)}의 ${esc(gu.n)} ${CX[guild].t} — ${esc(race)} ${esc(cls)}">`;$('cDlRow').hidden=false;$('cMake').disabled=false;$('cMake').textContent='다시 발급';$('ccode').textContent=gu.n;
+ $('cDl').onclick=()=>{try{const a=document.createElement('a');a.href=url;a.download=`${gu.n}_${CX[guild].t}_${nick}.png`;document.body.appendChild(a);a.click();a.remove()}catch(e){}$('cNote').textContent='저장이 안 되면 이미지를 길게 누르거나 오른쪽 클릭으로 저장하세요.'};
+ $('cCard').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})};
 }</script></body></html>
