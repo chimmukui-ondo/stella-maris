@@ -341,7 +341,7 @@ function mrz(nick,race,cls){const no=('SM1027'+String(hash(nick+cls)%1000).padSt
 const LHP=['....GG....','...GYYG...','...NNNN...','....WW....','...RWWR...','...WRRW...','...RWWR...','..NNNNNN..','.BBBBBBBB.','BBLBBBBLBB'],LHC={G:'#f5c451',Y:'#fff3b0',N:'#1b2a4a',W:'#ffffff',R:'#ff6f7d',B:'#3d7bff',L:'#8fc1ff'};
 const SIGA=['Ael','Bren','Cael','Dorr','Elis','Fenn','Ira','Lun','Maer','Nor','Rhea','Sol','Tess','Vey','Wren','Yul'],SIGB=['vin','ra','den','lis','mont','rin','sa','th','vale','wyn','mer','dell'],SIGC=['A.','B.','C.','D.','E.','H.','J.','K.','L.','M.','R.','S.','T.','V.'];
 function sigName(seed){let s=seed%2147483646+1;const r=()=>(s=(s*16807)%2147483647)/2147483647;const p=a=>a[Math.floor(r()*a.length)];return p(SIGA)+p(SIGB)+' '+p(SIGC)}
-function sign(g,x0,y0,seed){const nm=sigName(seed);g.save();g.translate(x0,y0+40);g.rotate(-4*Math.PI/180);g.font='72px "Mrs Saint Delafield"';g.fillStyle='#2a3c66';g.textBaseline='alphabetic';g.fillText(nm,0,0);g.restore()}
+function sign(g,x0,y0,seed,sz=72){const nm=sigName(seed);g.save();g.translate(x0,y0+40);g.rotate(-4*Math.PI/180);g.font=sz+'px "Mrs Saint Delafield"';g.fillStyle='#2a3c66';g.textBaseline='alphabetic';g.fillText(nm,0,0);g.restore()}
 const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 async function draw(nick,race,cls){
  const di0=DD.findIndex(d=>d[1]===cls);const KT=nick+race+cls+(di0>=0?DD[di0][2]:'')+'자리선택자등록여권솔레아 ·1027LV.0123456789';
@@ -366,18 +366,18 @@ async function draw(nick,race,cls){
  const di=DD.findIndex(d=>d[1]===cls);if(di>=0){const gm=geo(DD[di],di);const sz=W*.64,ox=W+.02*W-sz,oy=cy-sz/2,s=sz/200;g.save();g.globalAlpha=.3;g.strokeStyle=gc;g.lineWidth=7;g.setLineDash([22,16]);gm.ln.forEach(seq=>{g.beginPath();seq.forEach((j,n)=>{const [x,y]=gm.st[j];n?g.lineTo(ox+x*s,oy+y*s):g.moveTo(ox+x*s,oy+y*s)});g.stroke()});g.setLineDash([]);
   const ord=gm.st.map((p,j)=>[j,p[2]]).filter(([j])=>gm.keep[j]).sort((a,b)=>b[1]-a[1]);ord.forEach(([j],n)=>{const [x,y]=gm.st[j];g.fillStyle=n===0?'#f5c451':gc;g.beginPath();g.arc(ox+x*s,oy+y*s,n===0?22:13,0,7);g.fill()});g.restore()}
  // 문장
- const colW=(W-2*P)*.33,ex=P+colW/2;gr=g.createRadialGradient(ex,cy,0,ex,cy,colW*.46);gr.addColorStop(0,`rgba(${rc},.22)`);gr.addColorStop(.68,`rgba(${rc},0)`);g.fillStyle=gr;g.beginPath();g.arc(ex,cy,colW*.5,0,7);g.fill();
- const svg=EMB[cls];if(svg){const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const im=await loadImg(u);if(im){const es=colW*.86;g.drawImage(im,ex-es/2,cy-es/2*1.03,es,es*1.03)}URL.revokeObjectURL(u)}
- g.font='26px Galmuri9';const tw=g.measureText(c[1]).width+40;g.fillStyle=gc;rr(P+colW*.06,cy+colW*.36,tw,40,20);g.fill();T(c[1],P+colW*.06+tw/2,cy+colW*.36+29,'26px Galmuri9','#ffffff','center');
+ const colW=(W-2*P)*.36,ex=P+colW/2;gr=g.createRadialGradient(ex,cy,0,ex,cy,colW*.46);gr.addColorStop(0,`rgba(${rc},.22)`);gr.addColorStop(.68,`rgba(${rc},0)`);g.fillStyle=gr;g.beginPath();g.arc(ex,cy,colW*.5,0,7);g.fill();
+ const svg=EMB[cls];if(svg){const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const im=await loadImg(u);if(im){const es=colW*.9;g.drawImage(im,ex-es/2,cy-es/2*1.03,es,es*1.03)}URL.revokeObjectURL(u)}
+ g.font='26px Galmuri9';const tw=g.measureText(c[1]).width+40;const by=cy+colW*.9/2*1.03+14;g.fillStyle=gc;rr(ex-tw/2,by,tw,40,20);g.fill();T(c[1],ex,by+29,'26px Galmuri9','#ffffff','center');
  // 정보
  const fx=P+colW+42,fw=W-P-fx,c2=fx+(fw+42)/2;
- const L=(ko,en,x,y)=>{T(ko,x,y,'24px Galmuri9','#3d7bff');g.font='24px Galmuri9';const w=g.measureText(ko).width;T(en,x+w+10,y,'24px Galmuri9','#9aaad0')};
- const r0=cy-290;L('이름','NAME',fx,r0);T(nick,fx,r0+96,'900 92px "Gothic A1"','#1b2a4a');
- L('종족','RACE',fx,r0+176);T(race,fx,r0+236,'800 50px "Gothic A1"','#1b2a4a');
- L('클래스','CLASS',c2,r0+176);T(cls,c2,r0+236,'800 50px "Gothic A1"',gc);g.font='800 50px "Gothic A1"';const cw=g.measureText(cls).width;g.fillStyle='#fff3d6';rr(c2+cw+14,r0+200,86,34,17);g.fill();T('LV.1',c2+cw+57,r0+225,'22px Galmuri9','#1b2a4a','center');
- L('수호 별자리','GUARDIAN',fx,r0+320);T(di>=0?DD[di][2]+'자리':'—',fx,r0+380,'800 50px "Gothic A1"','#b8861a');
- L('발급','ISSUED',c2,r0+320);T('1027 · 솔레아',c2,r0+380,'800 50px "Gothic A1"','#1b2a4a');
- L('소지자 서명','SIGNATURE',fx,r0+464);sign(g,fx+6,r0+540,hash(nick+race+cls));g.fillStyle='#c6d6f2';g.fillRect(fx,r0+570,fw*.6,3);
+ const L=(ko,en,x,y)=>{T(ko,x,y,'28px Galmuri9','#3d7bff');g.font='28px Galmuri9';const w=g.measureText(ko).width;T(en,x+w+10,y,'28px Galmuri9','#9aaad0')};
+ const r0=212;L('이름','NAME',fx,r0);let nf=112;g.font=`900 ${nf}px "Gothic A1"`;while(nf>60&&g.measureText(nick).width>fw-20){nf-=4;g.font=`900 ${nf}px "Gothic A1"`}T(nick,fx,r0+110,`900 ${nf}px "Gothic A1"`,'#1b2a4a');
+ L('종족','RACE',fx,r0+196);T(race,fx,r0+262,'800 58px "Gothic A1"','#1b2a4a');
+ L('클래스','CLASS',c2,r0+196);T(cls,c2,r0+262,'800 58px "Gothic A1"',gc);g.font='800 58px "Gothic A1"';const cw=g.measureText(cls).width;g.fillStyle='#fff3d6';rr(c2+cw+14,r0+224,86,34,17);g.fill();T('LV.1',c2+cw+57,r0+249,'22px Galmuri9','#1b2a4a','center');
+ L('수호 별자리','GUARDIAN',fx,r0+352);T(di>=0?DD[di][2]+'자리':'—',fx,r0+418,'800 58px "Gothic A1"','#b8861a');
+ L('발급','ISSUED',c2,r0+352);T('1027 · 솔레아',c2,r0+418,'800 58px "Gothic A1"','#1b2a4a');
+ L('소지자 서명','SIGNATURE',fx,r0+508);sign(g,fx+6,r0+600,hash(nick+race+cls),96);g.fillStyle='#c6d6f2';g.fillRect(fx,r0+656,fw*.6,3);
  // 도장
  g.save();g.translate(W-52-113,mz-8-113);g.rotate(-14*Math.PI/180);g.globalAlpha=.9;const R=113;g.fillStyle='rgba(255,243,214,.55)';g.beginPath();g.arc(0,0,R*.93,0,7);g.fill();g.strokeStyle='#c99a2e';g.lineWidth=6;g.beginPath();g.arc(0,0,R*.93,0,7);g.stroke();g.lineWidth=2.4;g.beginPath();g.arc(0,0,R*.82,0,7);g.stroke();g.setLineDash([4,6]);g.beginPath();g.arc(0,0,R*.52,0,7);g.stroke();g.setLineDash([]);
  g.font='17px Galmuri11';g.fillStyle='#c99a2e';g.textAlign='center';const txt='ARBITER LIGHTHOUSE ★ 아비터 등대회 ★ 1027 ★ ';const tr=R*.68;let ang=-Math.PI;const tot=[...txt].reduce((s,ch)=>s+g.measureText(ch).width+2,0),sc=(2*Math.PI*tr)/tot;[...txt].forEach(ch=>{const w=(g.measureText(ch).width+2)*sc;ang+=w/2/tr;g.save();g.rotate(ang+Math.PI/2);g.fillText(ch,0,-tr);g.restore();ang+=w/2/tr});
