@@ -2,7 +2,7 @@
 <title>선택자 등록소 · STELLA MARIS</title>
 <meta name="claude:search" content="스텔라 마리스 선택자 등록소. 밝은 앱 화면에서 적성 질문 열두 개에 답하면 어울리는 클래스를 추천하고, 닉네임과 종족을 넣으면 큰 클래스 문장과 등대회 도장, 기계 판독 줄이 있는 선택자 등록 여권 이미지를 발급한다. 성향 테스트, 캐릭터 카드 생성기.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;700;900&family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Do+Hyeon&family=Cinzel:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;700;900&family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Do+Hyeon&family=Cinzel:wght@400;700&family=Great+Vibes&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--navy:#1b2a4a;--blue:#3d7bff;--blue2:#8fc1ff;--sky:#eaf3ff;--line:#d6e4fb;--gold:#f5c451;--gold2:#fff3d6;--mute:#5b6d92}
 *{box-sizing:border-box;min-width:0}
@@ -145,7 +145,7 @@ select,input{width:100%;font:600 15.5px "Gothic A1",sans-serif;color:var(--navy)
 #card img{max-width:360px;margin-left:auto;margin-right:auto;border-radius:12px;box-shadow:0 12px 30px rgba(61,123,255,.22)}
 @media(min-width:960px){#card .ph{aspect-ratio:1.814;max-width:360px;margin:0 auto}#dlRow,#dlNote{justify-content:center;text-align:center}}
 @media(min-width:960px){.card.cert .ph{aspect-ratio:.76;max-width:480px;margin:0 auto}}
-#xWrap{margin-top:22px;padding-top:18px;border-top:2px dashed var(--line)}#xWrap .xt{margin:0 0 10px;font:12px Galmuri11,sans-serif;color:var(--blue);text-align:center}#xCard img{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;border-radius:14px}#xWrap .xrow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}#xWrap .xrow .b{flex:none;min-width:180px;width:auto}#cDlRow{flex-wrap:wrap}
+#bWrap{margin-top:22px;padding-top:18px;border-top:2px dashed var(--line)}#bWrap .xt{margin:0 0 10px;font:12px Galmuri11,sans-serif;color:var(--blue);text-align:center}#bCard img{display:block;width:100%;max-width:360px;height:auto;margin:0 auto;border-radius:10px;box-shadow:0 10px 24px rgba(61,123,255,.18)}#bWrap .xrow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}#bWrap .xrow .b{flex:none;min-width:180px;width:auto}#xWrap{margin-top:22px;padding-top:18px;border-top:2px dashed var(--line)}#xWrap .xt{margin:0 0 10px;font:12px Galmuri11,sans-serif;color:var(--blue);text-align:center}#xCard img{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;border-radius:14px}#xWrap .xrow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}#xWrap .xrow .b{flex:none;min-width:180px;width:auto}#cDlRow{flex-wrap:wrap}
 </style></head><body>
 <div class="sky" id="sky" aria-hidden="true"></div>
 <div class="in">
@@ -182,7 +182,8 @@ select,input{width:100%;font:600 15.5px "Gothic A1",sans-serif;color:var(--navy)
  </div>
  <div class="btns"><button class="b g" id="make">여권 발급</button><button class="b w" id="toRes">결과로 돌아가기</button></div></div>
  <div class="pcol"><div class="card" id="card"><div class="ph"><span><span class="pst"></span> 여권 미리보기<br>카드 크기로 나와요</span></div></div>
- <div class="btns" id="dlRow" hidden><button class="b" id="dl">이미지 저장</button><button class="b w" id="restart">처음부터</button></div>
+ <div class="btns" id="dlRow" hidden><button class="b" id="dl">이미지 저장</button><button class="b g" id="backBtn">뒷면 · 입항 도장</button><button class="b w" id="restart">처음부터</button></div>
+ <div id="bWrap" hidden><p class="xt">여권 뒷면 · 입항 도장 — 공식 사이트에서 섬 페이지를 둘러보면 도장이 하나씩 찍혀요</p><div class="card" id="bCard"></div><div class="btns xrow"><button class="b" id="bDl">뒷면 저장</button></div></div>
  <p class="note" id="dlNote"></p></div>
 </div></div></section>
 <section class="step gr" id="s4"><div class="win"><div class="wh"><span><span class="pst"></span> 길드 궁합 결과</span><span id="gcode"></span></div><div class="wb" id="gWb">
@@ -323,7 +324,7 @@ $('fRace').innerHTML=RACES.map(r=>`<option>${r[0]}</option>`).join('');
 $('toForm').onclick=()=>{from=2;$('fCls').innerHTML=opts(cur);show(3);$('fNick').focus({preventScroll:true})};
 const PH=$('card').innerHTML;
 $('toRes').onclick=()=>show(from);
-$('restart').onclick=()=>{$('card').innerHTML=PH;$('dlRow').hidden=true;show(0)};
+$('restart').onclick=()=>{$('card').innerHTML=PH;$('dlRow').hidden=true;$('bWrap').hidden=true;show(0)};
 // ---- 별자리 모양 (별의 지도와 같은 계산)
 function geo(d,i){let [g,job,up,dn,fig,st0,ln0,gone,relit]=d;let sd=i*977+13;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
  const a=(rnd()-.5)*56*Math.PI/180,k=.8,ca=Math.cos(a),sa=Math.sin(a);const tf=(x,y)=>[100+k*(ca*(x-100)-sa*(y-100)),100+k*(sa*(x-100)+ca*(y-100))];
@@ -479,11 +480,76 @@ return async(nick,race,cls,style)=>{const c=CLS.find(x=>x[0]===cls);const [l1,l2
  try{await Promise.all([['900 60px "Gothic A1"',KT],['800 48px "Gothic A1"',KT+EN],['700 30px "Gothic A1"',KT+EN],['24px Galmuri9',KT+EN],['22px Galmuri11',KT+EN],['24px GalmuriMono11',EN+'<ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'],['600 38px "IBM Plex Mono"',EN],['500 28px "IBM Plex Mono"','<ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'],['84px "Mrs Saint Delafield"',d.sig]].map(([f,s])=>document.fonts.load(f,s)))}catch(e){}
  const cv=await FN[style](d);const out=document.createElement('canvas');out.width=1012;out.height=558;const og=out.getContext('2d');og.imageSmoothingEnabled=true;og.imageSmoothingQuality='high';og.drawImage(cv,0,0,1012,558);return out}})();
 try{const th=localStorage.getItem('sm-theme');if(th==='dark'||(!th&&!matchMedia('(prefers-color-scheme: light)').matches))$('fMode').value='night'}catch(e){}
+// 여권 뒷면 · 입항 도장 — 사이트에서 둘러본 섬(sm-ports)을 도장으로 찍어 줌
+const PORT_LIST=[['솔레아','SOLEA','LIGHTHOUSE OF DAWN','홈','#2f5fd0','circle','#9cc0ff'],['마레스','MARES','STARFISH HARBOR','세계관','#1f8a85','rect','#7fe0d2'],['포레타','FORETA','CORAL FOREST','스토리','#d9601e','hex','#ffb978'],['그라딘','GRADIN','IRONCLAD FORT','랭킹','#c83c32','shield','#ff9a90'],['세레니스','SERENIS','OBSERVATION DECK','별의 지도','#7a4fc0','star','#cdb4ff'],['에코','ECHO','FORGOTTEN TRENCH','종족','#1b3a8a','oval','#a9c4ff']];
+async function drawBack(nick,race,cls,night){let ports={};try{ports=JSON.parse(localStorage.getItem('sm-ports')||'{}')}catch(e){}
+ const no=mrz(nick,race,cls)[2];const KT=nick+'입항기록솔레아마레스포레타그라딘세레니스에코여명의등대항별어항산호숲마을철갑요새관측갑판잊힌해구홈세계관스토리랭킹별의지도종족둘러보면도장이찍혀요항구별바다일주아비터등대회 ·/0123456789.';
+ try{await Promise.all([['900 54px "Gothic A1"',KT],['800 40px "Gothic A1"',KT],['700 20px "Gothic A1"',KT],['24px Galmuri9',KT+'PORT ENTRIES · CELESTA STARSEA'],['22px Galmuri11',KT],['600 30px "IBM Plex Mono"',no+'1027.'],['700 26px Cinzel','SOLEA MARES FORETA GRADIN SERENIS ECHO ARBITER PORT ENTRIES LIGHTHOUSE OF DAWN STARFISH HARBOR CORAL FOREST IRONCLAD FORT OBSERVATION DECK FORGOTTEN TRENCH ARRIVED STARSEA VOYAGE COMPLETE 0123456789 /'],['600 20px "IBM Plex Mono"','0123456789'],['40px "Great Vibes"','Port Entries Solea Mares Foreta Gradin Serenis Echo Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec 0123456789 of Ports Arbiter Lighthouse Starsea Voyage']].map(([f,t])=>document.fonts.load(f,t)))}catch(e){}
+ const W=1740,H=960,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ const T=(t,x,y,f,c,al='left',ls=0)=>{g.font=f;g.fillStyle=c;g.textAlign=al;g.textBaseline='alphabetic';if('letterSpacing' in g)g.letterSpacing=ls+'px';g.fillText(t,x,y);if('letterSpacing' in g)g.letterSpacing='0px'};
+ const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+ const ink=night?'#e9ecf5':'#1b2a4a',mut=night?'#8fa3cc':'#5b6d92',acc=night?'#f5d98a':'#3d7bff';
+ rr(0,0,W,H,night?56:44);g.save();g.clip();let gr=g.createLinearGradient(0,0,W,H);if(night){gr.addColorStop(0,'#0a1124');gr.addColorStop(.6,'#121d3d');gr.addColorStop(1,'#1b1a3c')}else{gr.addColorStop(0,'#fbfdff');gr.addColorStop(.55,'#f2f7ff');gr.addColorStop(1,'#fff6e2')}g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.lineWidth=1.6;g.strokeStyle=night?'rgba(245,196,81,.07)':'rgba(61,123,255,.07)';for(let k=0;k<10;k++){g.beginPath();for(let x=0;x<=W;x+=10){const y=90+k*88+Math.sin(x/120+k)*16+Math.sin(x/37+k*2)*4;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+ if(night){let sd=5;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<120;i++){g.globalAlpha=.2+r()*.5;g.fillStyle='#fff';g.beginPath();g.arc(r()*W,r()*H,r()*2+.4,0,7);g.fill()}g.globalAlpha=1}
+ const P=64,hc=night?'#f5d98a':'#1b2a4a';T('Port Entries',P,108,'74px "Great Vibes"',hc);T('Celesta Starsea',P+4,152,'34px "Great Vibes"',night?'#8fb8ff':'#3d7bff');
+ T(nick,W-P,92,'800 40px "Gothic A1"',ink,'right');T(no,W-P,132,'600 30px "IBM Plex Mono"',mut,'right');
+ g.fillStyle=night?'rgba(245,196,81,.35)':'rgba(61,123,255,.18)';g.fillRect(P,168,W-2*P,3);
+ const cw=(W-2*P)/3,ch=320,top=196;let cnt=0;
+ const shape=(kind,R)=>{g.beginPath();if(kind==='circle'){g.arc(0,0,R,0,7)}else if(kind==='rect'){rr(-R*1.3,-R*.82,R*2.6,R*1.64,18)}else if(kind==='hex'){for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;g.lineTo(Math.cos(a)*R*1.12,Math.sin(a)*R*1.0)}g.closePath()}else if(kind==='shield'){g.moveTo(-R,-R*.85);g.lineTo(R,-R*.85);g.lineTo(R,R*.1);g.quadraticCurveTo(R*.9,R*.8,0,R*1.05);g.quadraticCurveTo(-R*.9,R*.8,-R,R*.1);g.closePath()}else if(kind==='star'){for(let i=0;i<16;i++){const a=-Math.PI/2+i*Math.PI/8,rad=i%2?R*.86:R*1.08;g.lineTo(Math.cos(a)*rad,Math.sin(a)*rad)}g.closePath()}else{g.ellipse(0,0,R*1.32,R*.86,0,0,7)}};
+ PORT_LIST.forEach(([ko,en,ep,page,col,kind,ncol],i)=>{const cx=P+cw*(i%3)+cw/2,cy=top+ch*Math.floor(i/3)+ch/2,R=122,date=ports[ko];
+  g.save();g.translate(cx,cy);
+  if(date){cnt++;let sd=[...ko].reduce((a,c)=>a+c.charCodeAt(0),0);const r=()=>(sd=(sd*16807)%2147483647)/2147483647;g.rotate((r()-.5)*.42);
+   const c=night?ncol:col;g.globalAlpha=night?.92:.88;g.strokeStyle=c;g.fillStyle=c;g.lineWidth=7;shape(kind,R);g.stroke();g.lineWidth=2.4;g.save();g.scale(.86,.86);shape(kind,R);g.restore();g.stroke();
+   const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],[mm,dd]=String(date).split('.'),ds=`${dd||'01'} ${MON[(+mm||1)-1]} 1027`;
+   g.textAlign='center';g.textBaseline='alphabetic';
+   const cap=en[0]+en.slice(1).toLowerCase(),[dd0,mon0]=ds.split(' ');
+   g.font='28px "Great Vibes"';g.fillText('Arrived',0,-42);
+   let fz=60;g.font=`${fz}px "Great Vibes"`;while(fz>40&&g.measureText(cap).width>R*1.6){fz-=2;g.font=`${fz}px "Great Vibes"`}g.fillText(cap,0,18);
+   g.fillRect(-56,34,112,2);g.font='30px "Great Vibes"';g.fillText(`${+dd0} ${mon0[0]+mon0.slice(1).toLowerCase()} 1027`,0,68);
+   g.globalCompositeOperation='destination-out';for(let k=0;k<160;k++){g.globalAlpha=.25+r()*.5;g.beginPath();g.arc((r()-.5)*R*2.8,(r()-.5)*R*2.2,.8+r()*2.6,0,7);g.fill()}g.globalCompositeOperation='source-over';g.globalAlpha=1}
+  else{g.setLineDash([10,10]);g.strokeStyle=night?'rgba(143,184,255,.35)':'rgba(91,109,146,.35)';g.lineWidth=3;shape(kind,R*.92);g.stroke();g.setLineDash([]);
+   g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=night?'rgba(201,214,242,.55)':'rgba(91,109,146,.7)';g.font='48px "Great Vibes"';g.fillText(en[0]+en.slice(1).toLowerCase(),0,6);g.font='20px Galmuri11';g.fillText(page+' 둘러보면',0,46);g.fillText('도장이 찍혀요',0,72)}
+  g.restore()});
+ T(`${cnt} of 6 Ports`,P,H-38,'44px "Great Vibes"',acc);T('Arbiter Lighthouse',W-P,H-38,'40px "Great Vibes"',mut,'right');
+ if(cnt===6){g.save();g.translate(W/2,H-66);g.rotate(-.06);g.fillStyle='#f5c451';rr(-170,-34,340,60,30);g.fill();g.fillStyle='#1b2a4a';g.font='36px "Great Vibes"';g.textAlign='center';g.fillText('Starsea Voyage ★',0,10);g.restore()}
+ g.restore();g.strokeStyle=night?'rgba(226,194,122,.7)':'#c6dcff';g.lineWidth=night?4:3;rr(night?10:1.5,night?10:1.5,W-(night?20:3),H-(night?20:3),night?48:44);g.stroke();
+ const out=document.createElement('canvas');out.width=1012;out.height=558;const og=out.getContext('2d');og.imageSmoothingQuality='high';og.drawImage(cv,0,0,1012,558);return out}
 $('make').onclick=async()=>{const nick=$('fNick').value.trim()||'이름 없는 선택자',race=$('fRace').value,cls=$('fCls').value;cur=cls;
  $('make').disabled=true;$('make').textContent='발급 중…';const st=$('fMode').value;const cv=st==='basic'?await draw(nick,race,cls):await PSTYLE(nick,race,cls,st);const url=cv.toDataURL('image/png');
  $('card').innerHTML=`<img src="${url}" alt="${esc(nick)}의 선택자 등록 여권 — ${esc(race)} ${esc(cls)}">`;$('dlRow').hidden=false;$('make').disabled=false;$('make').textContent='다시 발급';
  $('dl').onclick=()=>{try{const a=document.createElement('a');a.href=url;a.download=`선택자여권_${nick}.png`;document.body.appendChild(a);a.click();a.remove()}catch(e){}$('dlNote').textContent='저장이 안 되면 이미지를 길게 누르거나 오른쪽 클릭으로 저장하세요.'};
+ $('bWrap').hidden=true;
+ $('backBtn').onclick=async()=>{const b=$('backBtn'),b0=b.textContent;b.disabled=true;b.textContent='찍는 중…';let u;try{u=(await drawBack(nick,race,cls,st==='night')).toDataURL('image/png')}catch(e){b.disabled=false;b.textContent=b0;return}b.disabled=false;b.textContent=b0;
+  $('bCard').innerHTML=`<img src="${u}" alt="${esc(nick)}의 여권 뒷면 — 입항 도장">`;$('bWrap').hidden=false;$('bDl').onclick=()=>{try{const a=document.createElement('a');a.href=u;a.download=`선택자여권_뒷면_${nick}.png`;document.body.appendChild(a);a.click();a.remove()}catch(e){}};$('bWrap').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})};
  $('card').scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})};
+// ---- 셀레스타 문자 · 물결 문자(확정) — 캔버스에 그리는 공용 코드. 영문 A–Z · 0–9를 한 글자씩 바꿔 씀
+// 모든 글자는 세로 기둥 하나 + 기둥에서 뻗는 가지(위왼 · 위오 · 아래왼 · 아래오, 빗금/수평). 모음은 기둥 위 별, O는 고리. 숫자는 바닥 줄 위 눈금.
+const CELESTA=(()=>{const SLOT={UL:{y:.65,ox:0},UR:{y:.65,ox:2},LL:{y:1.4,ox:0},LR:{y:1.4,ox:2}};
+ const br=(k,t)=>{const s=SLOT[k];return t==='d'?[[1,s.y],[s.ox,s.y<1?0:2]]:[[1,s.y],[s.ox,s.y]]};
+ const one=[];['UL','UR','LL','LR'].forEach(k=>['d','f'].forEach(t=>one.push([[k,t]])));
+ const two=[];const ks=['UL','UR','LL','LR'];for(let a=0;a<4;a++)for(let b=a+1;b<4;b++)for(const ta of ['d','f'])for(const tb of ['d','f'])two.push([[ks[a],ta],[ks[b],tb]]);
+ const combos=[...one,...two.filter((c,i)=>i%2===0),...two.filter((c,i)=>i%2===1)];const SK={};
+ 'BCDFGHJKLMNPQRSTVWXYZ'.split('').forEach((c,i)=>{SK[c]={br:combos[i]}});
+ SK.A={top:'dot'};SK.E={top:'dot',br:[['LL','d']]};SK.I={top:'dot',br:[['LR','d']]};SK.O={top:'ring'};SK.U={top:'dot',br:[['UL','f'],['UR','f']]};
+ Object.entries({'0':'02-22 d11','1':'02-22 02-01','2':'02-22 02-01 22-21','3':'02-22 02-01 12-11 22-21','4':'02-22 02-00','5':'02-22 02-00 22-21','6':'02-22 02-00 12-11 22-21','7':'02-22 02-00 22-20','8':'02-22 02-00 12-10 22-20','9':'02-22 02-00 12-11 22-20'}).forEach(([k,v])=>SK[k]={raw:v});
+ const P=(x,y,ox)=>[ox+4+x*8+(2-y)*1.6,8+y*14];
+ const parse=(ch,ox)=>{const g=SK[ch];if(!g)return [];if(g.raw)return g.raw.split(' ').map(t=>t[0]==='d'?{dot:P(+t[1],+t[2],ox)}:{pts:t.split('-').map(q=>P(+q[0],+q[1],ox))});
+  const out=[{pts:[P(1,0,ox),P(1,2,ox)]}];(g.br||[]).forEach(([k,t])=>out.push({pts:br(k,t).map(([x,y])=>P(x,y,ox))}));if(g.top==='dot')out.push({dot:P(1,-.45,ox)});if(g.top==='ring')out.push({ring:P(1,-.45,ox)});return out};
+ const CW=24,SP=14;
+ // 글자 너비(단위: 글자 높이 size 기준)
+ const width=(text,size)=>{let w=0;[...String(text).toUpperCase()].forEach(ch=>{w+=ch===' '?SP:SK[ch]?CW:0});return (w+6)*size/40};
+ // g: 캔버스, x/y: 글자 띠 왼쪽 위(별 · 고리 자리 포함), size: 글자 높이(px)
+ const draw=(g,text,x,y,size,color,align='left')=>{const s=size/40,w=width(text,size);const x0=align==='center'?x-w/2:align==='right'?x-w:x;
+  g.save();g.translate(x0,y+2*s);g.scale(s,s);g.strokeStyle=color;g.fillStyle=color;g.lineCap='round';g.lineJoin='round';const LW=Math.max(2.8,2.2/s),DR=Math.max(2.4,1.9/s);g.lineWidth=LW;let ox=0;
+  [...String(text).toUpperCase()].forEach(ch=>{if(ch===' '){ox+=SP;return}if(!SK[ch])return;parse(ch,ox).forEach(st=>{
+   if(st.ring){g.lineWidth=LW*.75;g.beginPath();g.arc(st.ring[0],st.ring[1],3,0,7);g.stroke();g.lineWidth=LW;return}
+   if(st.dot){g.beginPath();g.arc(st.dot[0],st.dot[1],DR,0,7);g.fill();return}
+   const p=st.pts;g.beginPath();g.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length-1;i++){const m=[(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2];g.quadraticCurveTo(p[i][0],p[i][1],m[0],m[1])}
+   const L=p[p.length-1];g.lineTo(L[0],L[1]);g.quadraticCurveTo(L[0]+2.5,L[1]-1,L[0]+3,L[1]-3.5);g.stroke()});ox+=CW});
+  g.restore();return w};
+ return {draw,width}})();
+
 // ---- 길드 증서 (Figma 「3차 시안 · 길드 증서」 확정본을 캔버스로 옮김) — 760×1000
 const CERT={W:760,H:1000};
 const CX={
